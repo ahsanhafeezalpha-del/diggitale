@@ -2,28 +2,31 @@ import { BrandMark } from "./Icons";
 
 const columns = [
   {
-    title: "Product",
+    title: "Services",
     links: [
-      { label: "Platform", href: "#platform" },
-      { label: "Features", href: "#features" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Metrics", href: "#metrics" },
+      { label: "Web development", href: "#services" },
+      { label: "Mobile apps", href: "#services" },
+      { label: "UI/UX design", href: "#services" },
+      { label: "SEO & social media", href: "#services" },
+      { label: "Meta & Google Ads", href: "#services" },
     ],
   },
   {
-    title: "Company",
+    title: "Work",
     links: [
-      { label: "About", href: "#features" },
-      { label: "Careers", href: "#features" },
-      { label: "Contact", href: "#final" },
+      { label: "Food & Hospitality", href: "#work" },
+      { label: "Fitness", href: "#work" },
+      { label: "Real Estate", href: "#work" },
+      { label: "E-commerce", href: "#work" },
+      { label: "Portfolio", href: "#work" },
     ],
   },
   {
-    title: "Legal",
+    title: "Contact",
     links: [
-      { label: "Privacy", href: "#top" },
-      { label: "Terms", href: "#top" },
-      { label: "Security", href: "#platform" },
+      { label: "Info@digggitale.com", href: "mailto:Info@digggitale.com" },
+      { label: "Sale@digggitale.com", href: "mailto:Sale@digggitale.com" },
+      { label: "+92 307 2793796", href: "tel:+923072793796" },
     ],
   },
 ];
@@ -33,11 +36,14 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <a className="footer-logo" href="#top" aria-label="ConSentinel home">
+          <a className="footer-logo" href="#top" aria-label="diggitale home">
             <BrandMark />
-            <span>ConSentinel</span>
+            <span>diggitale</span>
           </a>
-          <p>Smarter security starts here. One intelligent layer between your infrastructure and everything trying to get in.</p>
+          <p>
+            Software, design and growth for businesses that want to move faster. Websites, apps,
+            SEO, social and ads — one team, end to end.
+          </p>
         </div>
         {columns.map((column) => (
           <nav className="footer-col" key={column.title} aria-label={column.title}>
@@ -49,7 +55,7 @@ export default function SiteFooter() {
         ))}
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} ConSentinel. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} diggitale. All rights reserved.</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

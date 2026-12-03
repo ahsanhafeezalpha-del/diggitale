@@ -1,12 +1,19 @@
-const partners = ["Northwind", "Acme Cloud", "Vertex", "Helio", "Quanta", "Meridian"];
+const projects = [
+  "Pizza Hub",
+  "Chin Food",
+  "Fitness Center",
+  "Real Estate",
+  "Mobile Hub",
+  "Personify",
+];
 
 export default function TrustBar() {
   return (
-    <div className="trust" aria-label="Trusted by security teams">
+    <div className="trust" aria-label="Selected diggitale projects">
       <div className="trust-inner">
-        <p className="trust-label">Trusted by security teams at</p>
+        <p className="trust-label">Built for brands like</p>
         <ul className="trust-logos">
-          {partners.map((name) => (
+          {projects.map((name) => (
             <li key={name}>{name}</li>
           ))}
         </ul>

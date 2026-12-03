@@ -7,7 +7,7 @@ import { CheckIcon, ArrowIcon } from "./Icons";
 type Plan = {
   name: string;
   tagline: string;
-  price: string | { monthly: string; annual: string };
+  price: string | { project: string; retainer: string };
   period: string;
   cta: string;
   featured: boolean;
@@ -16,79 +16,82 @@ type Plan = {
 
 const plans: Plan[] = [
   {
-    name: "Free",
-    tagline: "For small teams finding their footing.",
-    price: "$0",
-    period: "/ forever",
-    cta: "Get free plan",
+    name: "Starter",
+    tagline: "A sharp, fast site for a business ready to be found.",
+    price: { project: "$499", retainer: "Let's talk" },
+    period: "one-time",
+    cta: "Get started",
     featured: false,
     features: [
-      "1 workspace, up to 10 assets",
-      "Basic threat alerts",
-      "Community support",
-      "7-day signal history",
+      "Up to 5 responsive pages",
+      "Clean UI/UX design",
+      "Basic on-page SEO setup",
+      "Contact forms that work",
+      "One round of revisions",
     ],
   },
   {
     name: "Growth",
-    tagline: "For teams scaling faster than their threat model.",
-    price: { monthly: "$29", annual: "$23" },
-    period: "/ seat / month",
-    cta: "Start free trial",
+    tagline: "Build, launch and market — without juggling vendors.",
+    price: { project: "$1,499", retainer: "$499/mo" },
+    period: "project",
+    cta: "Get a quote",
     featured: true,
     features: [
-      "Unlimited assets and identities",
-      "Adaptive AI detection",
-      "Cloud posture monitoring",
-      "24/7 sentinel response",
-      "SSO and audit history",
+      "Website or mobile app",
+      "Full UI/UX design system",
+      "SEO & content plan",
+      "Meta and Google Ads setup",
+      "Monthly performance report",
     ],
   },
   {
-    name: "Enterprise",
-    tagline: "For organisations with no room for compromise.",
+    name: "Partner",
+    tagline: "A dedicated team for brands that are scaling fast.",
     price: "Custom",
     period: "",
-    cta: "Talk to sales",
+    cta: "Talk to us",
     featured: false,
     features: [
-      "Dedicated sentinel team",
-      "Custom SLA and response playbooks",
-      "On-prem and private cloud options",
-      "Advanced compliance reporting",
-      "Named customer success manager",
+      "Dedicated design and dev squad",
+      "Custom integrations and admin panels",
+      "Ongoing ads and social management",
+      "Priority support",
+      "Direct line to your account lead",
     ],
   },
 ];
 
 export default function Pricing() {
-  const [annual, setAnnual] = useState(true);
+  const [retainer, setRetainer] = useState(false);
 
   return (
     <section className="section pricing" id="pricing">
       <div className="section-inner">
         <Reveal className="section-head pricing-head">
-          <p className="kicker">Simple pricing</p>
-          <h2 className="h2">Start free. Grow into protection.</h2>
+          <p className="kicker">Pricing</p>
+          <h2 className="h2">Clear scopes. Honest numbers.</h2>
           <p className="lede">
-            No hidden modules, no surprise add-ons. Every plan includes the sentinel engine.
+            Pick a one-time build or an ongoing retainer. Not sure which fits? Email{" "}
+            <a className="inline-link" href="mailto:Sale@digggitale.com">Sale@digggitale.com</a> and
+            we&apos;ll work it out together.
           </p>
-          <div className="toggle" role="group" aria-label="Billing period">
+          <div className="toggle" role="group" aria-label="Pricing type">
             <button
               type="button"
-              className={annual ? "" : "active"}
-              aria-pressed={!annual}
-              onClick={() => setAnnual(false)}
+              className={retainer ? "" : "active"}
+              aria-pressed={!retainer}
+              onClick={() => setRetainer(false)}
             >
-              Monthly
+              One-time project
             </button>
             <button
               type="button"
-              className={annual ? "active" : ""}
-              aria-pressed={annual}
-              onClick={() => setAnnual(true)}
+              className={retainer ? "active" : ""}
+              aria-pressed={retainer}
+              onClick={() => setRetainer(true)}
             >
-              Annual <span>Save 20%</span>
+              Monthly retainer <span>Build &amp; grow</span>
             </button>
           </div>
         </Reveal>
@@ -98,13 +101,17 @@ export default function Pricing() {
             const price =
               typeof plan.price === "string"
                 ? plan.price
-                : annual
-                  ? plan.price.annual
-                  : plan.price.monthly;
+                : retainer
+                  ? plan.price.retainer
+                  : plan.price.project;
             const period =
-              plan.name === "Growth" && annual
-                ? "/ seat / month · billed yearly"
-                : plan.period;
+              typeof plan.price === "string"
+                ? plan.period
+                : retainer
+                  ? plan.name === "Growth"
+                    ? "/ month"
+                    : ""
+                  : "/ project";
             return (
               <Reveal key={plan.name} delay={index * 90}>
                 <article className={`price-card${plan.featured ? " featured" : ""}`}>
@@ -124,7 +131,7 @@ export default function Pricing() {
                   </ul>
                   <a
                     className={`btn${plan.featured ? "" : " btn-ghost"}`}
-                    href="#final"
+                    href="mailto:Sale@digggitale.com?subject=diggitale%20pricing%20enquiry"
                   >
                     {plan.cta} <ArrowIcon />
                   </a>

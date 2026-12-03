@@ -64,7 +64,7 @@ export default function SiteHeader() {
         href="#top"
       >
         <BrandMark className="mark" />
-        <b className="sx" style={{ "--sx": 0.894 } as CSSProperties}>ConSentinel</b>
+        <b className="sx" style={{ "--sx": 0.894 } as CSSProperties}>diggitale</b>
       </a>
 
       <button
@@ -84,19 +84,19 @@ export default function SiteHeader() {
           <i className="n-home">
             <HomeIcon />
           </i>
-          <a className="n-explore" href="#features">Explore</a>
+          <a className="n-explore" href="#services">Explore</a>
           <hr className="n-div" />
           <i className="n-grid">
             <GridIcon />
           </i>
-          <a className="n-product" href="#platform">Product</a>
+          <a className="n-product" href="#work">Product</a>
         </nav>
         <a
           className="cta l t r"
           style={{ "--x": 58, "--y": 30 } as CSSProperties}
           href="#pricing"
         >
-          <span>Get free plan</span>
+          <span>Get a quote</span>
           <span className="knob">
             <ChevronIcon />
           </span>

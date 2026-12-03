@@ -22,12 +22,12 @@ export default function Hero() {
               className="eyebrow l c sx"
               style={{ "--x": 65.7, "--y": -209.2, "--sx": 0.9293 } as CSSProperties}
             >
-              Your digital infrastructure
+              Your digital growth partner
             </p>
             <h1 className="l c" style={{ "--x": 62.6, "--y": -167.3 } as CSSProperties}>
-              <span className="sx" style={{ "--sx": 0.9431 } as CSSProperties}>Smarter Security</span>
+              <span className="sx" style={{ "--sx": 0.9431 } as CSSProperties}>Digital that works</span>
               <br />
-              <span className="sx" style={{ "--sx": 0.9792 } as CSSProperties}>Starts Here</span>
+              <span className="sx" style={{ "--sx": 0.9792 } as CSSProperties}>as hard as you do.</span>
             </h1>
 
             <div className="tagrow">
@@ -38,21 +38,21 @@ export default function Hero() {
                 className="tag l c sx"
                 style={{ "--x": 131, "--y": 48.7, "--sx": 0.8973 } as CSSProperties}
               >
-                Secure the Sphere. Protect What Matters.
+                Websites, apps, SEO and ads — built to grow.
               </span>
             </div>
 
             <aside className="panel l c r" style={{ "--x": 58, "--y": -165 } as CSSProperties}>
-              <span className="p-title sx" style={{ "--sx": 0.8707 } as CSSProperties}>AI-Driven</span>
+              <span className="p-title sx" style={{ "--sx": 0.8707 } as CSSProperties}>Full-Service</span>
               <span className="dot" />
               <span className="shield">
                 <ShieldIcon />
               </span>
               <p className="p-sub sx" style={{ "--sx": 0.8899 } as CSSProperties}>
-                Cloud<br />Infrastructure<br />Protection
+                Web &amp; Apps<br />Design &amp; SEO<br />Ads &amp; Growth
               </p>
               <div className="scale">
-                <span>1K</span><span>10K</span><span>50K</span><span>100K</span>
+                <span>Plan</span><span>Design</span><span>Build</span><span>Grow</span>
               </div>
               <div className="track"><i /></div>
             </aside>
@@ -61,26 +61,26 @@ export default function Hero() {
           <div className="row">
             <div className="stats">
               <div className="stat">
-                <span className="num l b sx" style={{ "--x": 64, "--y": 60.4, "--sx": 1 } as CSSProperties}>112+</span>
+                <span className="num l b sx" style={{ "--x": 64, "--y": 60.4, "--sx": 1 } as CSSProperties}>5+</span>
                 <span className="lbl l b sx" style={{ "--x": 295, "--y": 73.2, "--sx": 0.9634 } as CSSProperties}>
-                  Countries<br />Protected<br />Globally
+                  Core services<br />under one roof
                 </span>
               </div>
               <span className="slash l b" style={{ "--x": 418, "--y": 76 } as CSSProperties} />
               <div className="stat">
-                <span className="num l b sx" style={{ "--x": 480, "--y": 60.4, "--sx": 0.9858 } as CSSProperties}>55K+</span>
+                <span className="num l b sx" style={{ "--x": 480, "--y": 60.4, "--sx": 0.9858 } as CSSProperties}>5</span>
                 <span className="lbl l b sx" style={{ "--x": 716, "--y": 96.7, "--sx": 0.9209 } as CSSProperties}>
-                  Clients<br />Secured
+                  Industries in<br />our portfolio
                 </span>
               </div>
             </div>
 
-            <a className="meet l b r" style={{ "--x": 59, "--y": 66 } as CSSProperties} href="#platform">
+            <a className="meet l b r" style={{ "--x": 59, "--y": 66 } as CSSProperties} href="#final">
               <span className="thumb">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img alt="" style={{ objectPosition: "60% 50%" }} src={POSTER} />
               </span>
-              <b>Meet Sentinel</b>
+              <b>Let&apos;s talk</b>
               <span className="knob"><ChevronIcon /></span>
             </a>
           </div>

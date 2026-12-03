@@ -87,6 +87,90 @@ export function ChevronIcon(props: IconProps) {
   );
 }
 
+export function CodeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="m9 7-5 5 5 5M15 7l5 5-5 5"
+        stroke="#101c33"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function MobileIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="#101c33" strokeWidth="1.6" />
+      <path d="M10.6 5.2h2.8" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="19" r="0.9" fill="#101c33" />
+    </svg>
+  );
+}
+
+export function PenIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4 20h4L19 9a2.4 2.4 0 0 0-3.4-3.4L4.6 16.6z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="m14.4 7.2 3.4 3.4" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <circle cx="10.8" cy="10.8" r="6.6" stroke="#101c33" strokeWidth="1.6" />
+      <path d="m16 16 4.2 4.2" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function FoodIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <circle cx="12" cy="12" r="9" stroke="#101c33" strokeWidth="1.6" />
+      <path d="M8.4 7.4v3.8a1.8 1.8 0 0 0 3.6 0V7.4M10.2 11.2v5.4" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M16.2 7.4v9.2" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function BuildingIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path d="M4.6 20.5V6.2l7.4-3 7.4 3v14.3z" stroke="#101c33" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M9 9.4h1.6M13.4 9.4H15M9 13h1.6M13.4 13H15M9 16.6h1.6M13.4 16.6H15" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function BagIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path d="M4.8 8.2h14.4l-1 11.3H5.8z" stroke="#101c33" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M8.7 9V6.8a3.3 3.3 0 0 1 6.6 0V9" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function UserIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <circle cx="12" cy="8.4" r="3.6" stroke="#101c33" strokeWidth="1.6" />
+      <path d="M5 20.2c.8-3.6 3.5-5.6 7-5.6s6.2 2 7 5.6" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function ArrowIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" {...props}>

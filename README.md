@@ -1,6 +1,7 @@
-# ConSentinel — landing page
+# diggitale — agency landing page
 
-A Next.js App Router landing page built from the original pixel-measured hero comp.
+A Next.js App Router landing page for **diggitale**, a digital agency offering web and mobile
+development, UI/UX, SEO, social media and Meta/Google Ads.
 
 ## Run
 
@@ -9,41 +10,51 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. `npm run build && npm start` for a production build.
+Open http://localhost:3000. `npm run build && npm start` for production.
 
 ## Structure
 
 ```
 app/
   layout.tsx      metadata, viewport, Google Fonts, pre-paint entrance class
+  icon.svg        browser tab favicon (Next auto-detects this file)
   page.tsx        page composition
-  globals.css     design tokens, exact hero CSS, section styles, responsive tiers
+  globals.css     design tokens, hero CSS, section styles, responsive tiers
 components/
-  Hero.tsx            the original 1280×960 hero comp
-  SiteHeader.tsx      brand, burger, nav pill and primary CTA (client)
+  Hero.tsx            hero comp with agency copy
+  SiteHeader.tsx      brand, burger, nav pill and CTA (client)
   HeroVideo.tsx       background plate with reduced-motion sync (client)
-  Entrance.tsx        original WAAPI entrance timeline (client)
-  TrustBar.tsx        trust strip
-  Features.tsx        four feature cards
-  Protection.tsx      sentinel engine / AI section
-  Metrics.tsx         dark proof band
-  Pricing.tsx         three plans with billing toggle (client)
-  FinalCta.tsx        closing conversion panel
-  SiteFooter.tsx      footer
+  Entrance.tsx        WAAPI entrance timeline (client)
+  TrustBar.tsx        project name strip
+  Features.tsx        four service cards
+  Approach.tsx        design → build → grow split
+  Work.tsx            category-first portfolio with live project links (client)
+  Process.tsx         four-step process band
+  Pricing.tsx         packages with one-time / retainer toggle (client)
+  FinalCta.tsx        contact panel
+  SiteFooter.tsx      services, work and contact details
   Icons.tsx           inline SVG set
   Reveal.tsx          IntersectionObserver scroll reveals (client)
 ```
 
+## Adding portfolio projects
+
+All work lives in one exported `categories` array at the top of `components/Work.tsx`. Add a
+project object to any category's `projects` array (or add a whole new category) and the cards,
+counts and filters update automatically. Each project needs `name`, `description`, `href`, an
+`image` URL for its preview screenshot, and a `hue` used as the thumbnail's loading background.
+
+Current categories: Food & Hospitality (2), Fitness (2), Real Estate (1), E-commerce (1),
+Portfolio (1). Chinese food item 6 was skipped as requested — no image or URL was provided.
+
+## Contact details
+
+- Info: `Info@digggitale.com`
+- Pricing: `Sale@digggitale.com`
+- Phone / WhatsApp: `+92 307 2793796`
+
 ## Design units
 
-- `--u` is the untouched hero unit: `min(100vw / 1280, 100vh / 960)` with a `100dvh` override.
-  Every hero dimension, offset and optical `--sx` value is preserved exactly.
-- `--su` is the new section unit: width-tied and capped, so scrolling sections keep their
-  measured proportions regardless of viewport height. Mobile reading type in the hero still
-  uses the original floored `--t`.
-
-## Note on scrolling
-
-The original single-viewport comp used `body{overflow:hidden}` and a fixed `.page`. Here the
-hero is a 100vh/100dvh stage (`.page{position:relative}`) and the document scrolls to the
-additional sections. Everything inside the hero is unchanged.
+- `--u` is the original hero unit: `min(100vw / 1280, 100vh / 960)` with a `100dvh` override.
+- `--su` is the width-tied section unit used by the scrolling sections, so they keep their
+  proportions regardless of viewport height. Mobile hero type still uses the floored `--t`.

@@ -3,15 +3,24 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ConSentinel — Smarter Security Starts Here",
+  title: "diggitale — Websites, Apps & Growth That Move Business",
   description:
-    "ConSentinel gives your digital infrastructure one adaptive intelligence layer: AI-driven threat detection, cloud protection and always-on response.",
-  applicationName: "ConSentinel",
-  authors: [{ name: "ConSentinel" }],
-  keywords: ["security", "AI threat detection", "cloud protection", "zero trust", "ConSentinel"],
+    "diggitale is a digital agency building websites, mobile apps, UI/UX, SEO, social media and Meta/Google Ads campaigns that help businesses grow.",
+  applicationName: "diggitale",
+  authors: [{ name: "diggitale" }],
+  keywords: [
+    "diggitale",
+    "web development",
+    "mobile app development",
+    "UI UX design",
+    "SEO",
+    "social media marketing",
+    "Meta ads",
+    "Google Ads",
+  ],
   openGraph: {
-    title: "ConSentinel — Smarter Security Starts Here",
-    description: "Secure the sphere. Protect what matters.",
+    title: "diggitale — Digital that works as hard as you do",
+    description: "Websites, apps, SEO and ads — built to grow your business.",
     type: "website",
   },
 };
