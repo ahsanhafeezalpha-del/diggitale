@@ -171,6 +171,101 @@ export function UserIcon(props: IconProps) {
   );
 }
 
+export function BookIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4.5 5.2c2.6-.8 5.2-.6 7.5.8 2.3-1.4 4.9-1.6 7.5-.8v13.2c-2.6-.8-5.2-.6-7.5.8-2.3-1.4-4.9-1.6-7.5-.8z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M12 6v13" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function VideoIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <rect x="2.8" y="5.5" width="14" height="13" rx="2.4" stroke="#101c33" strokeWidth="1.6" />
+      <path d="m16.8 10.5 4.4-2.6v8.2l-4.4-2.6z" stroke="#101c33" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ChatIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4 5.5h16v11H9.5L5 20.2v-3.7H4z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M8 10h8M8 13h5" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function CarIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M4.6 15.5 6.4 9.4a2 2 0 0 1 1.9-1.4h7.4a2 2 0 0 1 1.9 1.4l1.8 6.1z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M4 15.5h16" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M5.5 15.5v2.2a1 1 0 0 0 1 1h1.2a1 1 0 0 0 1-1v-2.2M16.3 15.5v2.2a1 1 0 0 0 1 1h1.2a1 1 0 0 0 1-1v-2.2"
+        stroke="#101c33"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function HeartIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M12 20s-8-4.8-8-10.2a4.6 4.6 0 0 1 8-3.2 4.6 4.6 0 0 1 8 3.2C20 15.2 12 20 12 20z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M12 9.4v4.2M9.9 11.5h4.2" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function GameIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M7.5 8h9a4.2 4.2 0 0 1 4 3l.8 3.5a2.6 2.6 0 0 1-4.3 2.5L15.8 15.5H8.2l-1.2 1.5a2.6 2.6 0 0 1-4.3-2.5L3.5 11a4.2 4.2 0 0 1 4-3z"
+        stroke="#101c33"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M7.8 11.5v3M6.3 13h3" stroke="#101c33" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="16" cy="11.8" r="0.9" fill="#101c33" />
+      <circle cx="18" cy="14" r="0.9" fill="#101c33" />
+    </svg>
+  );
+}
+
+export function MicIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+      <rect x="9" y="3" width="6" height="11" rx="3" stroke="#101c33" strokeWidth="1.6" />
+      <path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0M12 17.6V21M9.4 21h5.2" stroke="#101c33" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function ArrowIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" {...props}>

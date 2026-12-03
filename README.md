@@ -44,8 +44,14 @@ project object to any category's `projects` array (or add a whole new category) 
 counts and filters update automatically. Each project needs `name`, `description`, `href`, an
 `image` URL for its preview screenshot, and a `hue` used as the thumbnail's loading background.
 
-Current categories: Food & Hospitality (2), Fitness (2), Real Estate (1), E-commerce (1),
-Portfolio (1). Chinese food item 6 was skipped as requested — no image or URL was provided.
+Current categories (14 projects): Food & Hospitality (2), Fitness (2), Real Estate (1),
+E-commerce (1), Portfolio (1), Education (1), Streaming (1), AI & Chatbots (1), Mobility (1),
+Healthcare (1), Gaming (1), Voice Agents (1), AI Automation (1).
+
+Chinese food item 6 was skipped as requested — no image or URL was provided. Voice Agents and
+AI Automation use local placeholder images and `https://example.com` URLs marked with TODO
+comments in `components/Work.tsx`; replace those when the real assets are ready. Geometry Wars
+plays its provided video on the card.
 
 ## Contact details
 

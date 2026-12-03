@@ -9,6 +9,14 @@ import {
   BuildingIcon,
   BagIcon,
   UserIcon,
+  BookIcon,
+  VideoIcon,
+  ChatIcon,
+  CarIcon,
+  HeartIcon,
+  GameIcon,
+  MicIcon,
+  SparkIcon,
   GridIcon,
   ArrowIcon,
 } from "./Icons";
@@ -16,9 +24,11 @@ import {
 type Project = {
   name: string;
   description: string;
-  href: string;
   image: string;
   hue: number;
+  href?: string;
+  linkLabel?: string;
+  video?: string;
 };
 
 type Category = {
@@ -35,6 +45,8 @@ type Category = {
    To add more work later, drop another object into the relevant
    category's `projects` array (or create a new category). Cards,
    counts and filters update automatically.
+   `href` is optional — omit it for preview-only work. Add `video`
+   to play a clip on the card instead of showing the still image.
    ───────────────────────────────────────────────────────────── */
 export const categories: Category[] = [
   {
@@ -138,6 +150,147 @@ export const categories: Category[] = [
       },
     ],
   },
+  {
+    id: "education",
+    label: "Education",
+    blurb: "Learning platforms built around courses, lessons and progress.",
+    hue: 32,
+    icon: BookIcon,
+    projects: [
+      {
+        name: "EduMarket",
+        description: "Learning management system with courses, lessons and progress tracking.",
+        href: "https://edu-front-end-xi.vercel.app/",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765044833/adrn23zymybkpv1ayb2s.png",
+        hue: 32,
+      },
+    ],
+  },
+  {
+    id: "streaming",
+    label: "Streaming",
+    blurb: "Video experiences with channels, feeds and smooth playback.",
+    hue: 282,
+    icon: VideoIcon,
+    projects: [
+      {
+        name: "tunein",
+        description: "Video streaming platform with channels, feeds and playback.",
+        href: "https://tune-in-frontend.vercel.app/",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765089485/Screenshot_2025-12-07_113612_qoy8ot.png",
+        hue: 282,
+      },
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI & Chatbots",
+    blurb: "Conversational products with fast, natural interfaces.",
+    hue: 174,
+    icon: ChatIcon,
+    projects: [
+      {
+        name: "QuickGPT",
+        description: "AI chatbot with a clean conversational interface.",
+        href: "https://complete-quick-gpt.vercel.app/",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1772795753/Screenshot_2026-03-06_161242_d4viu4.png",
+        hue: 174,
+      },
+    ],
+  },
+  {
+    id: "mobility",
+    label: "Mobility",
+    blurb: "On-demand booking flows for rides and transport.",
+    hue: 42,
+    icon: CarIcon,
+    projects: [
+      {
+        name: "Ride Platform",
+        description: "Uber-style ride booking with requests, drivers and trip tracking.",
+        href: "https://uber-frontend-navy.vercel.app/",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765101678/Screenshot_2025-12-07_145908_ljclvd.png",
+        hue: 42,
+      },
+    ],
+  },
+  {
+    id: "healthcare",
+    label: "Healthcare",
+    blurb: "Mobile health products that make care easier to reach.",
+    hue: 158,
+    icon: HeartIcon,
+    projects: [
+      {
+        name: "HealthHarbour",
+        description: "Healthcare mobile app for appointments and patient records.",
+        href: "https://github.com/AhsanHafeez-dev/HealthHarbour/releases/tag/trial",
+        linkLabel: "View release",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/c_crop,w_1080,h_608,ar_16:9/v1765124077/title_w4xblq.jpg",
+        hue: 158,
+      },
+    ],
+  },
+  {
+    id: "gaming",
+    label: "Gaming",
+    blurb: "Interactive desktop experiences and games.",
+    hue: 344,
+    icon: GameIcon,
+    projects: [
+      {
+        name: "Geometry Wars",
+        description: "Desktop arcade game with fast-paced geometric combat.",
+        image:
+          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765125510/Screenshot_2025-12-07_213619_ckyldp.png",
+        video:
+          "https://res.cloudinary.com/dpsqzixmj/video/upload/v1765157153/Screen_Recording_2025-12-08_062159_un2lwa.mp4",
+        linkLabel: "Watch preview",
+        hue: 344,
+      },
+    ],
+  },
+  {
+    // TODO: swap the dummy image/href below for the real voice agent project.
+    id: "voice-agents",
+    label: "Voice Agents",
+    blurb: "AI voice agents that answer calls and handle conversations.",
+    hue: 204,
+    icon: MicIcon,
+    projects: [
+      {
+        name: "Voice Agent",
+        description: "AI voice agent for inbound calls, questions and scheduling.",
+        href: "https://example.com",
+        linkLabel: "View demo",
+        image: "/voice-agent-placeholder.svg",
+        hue: 204,
+      },
+    ],
+  },
+  {
+    // TODO: swap the dummy image/href below for the real automation project.
+    id: "ai-automation",
+    label: "AI Automation",
+    blurb: "AI-powered workflows that take the repetitive work off your plate.",
+    hue: 268,
+    icon: SparkIcon,
+    projects: [
+      {
+        name: "AI Automation",
+        description: "Smart workflows that connect tools and remove manual tasks.",
+        href: "https://example.com",
+        linkLabel: "View demo",
+        image: "/ai-automation-placeholder.svg",
+        hue: 268,
+      },
+    ],
+  },
 ];
 
 export default function Work() {
@@ -201,32 +354,62 @@ export default function Work() {
               </p>
             </div>
             <span className="cat-count">
-              {visible.length} live {visible.length === 1 ? "site" : "sites"}
+              {visible.length} {visible.length === 1 ? "project" : "projects"}
             </span>
           </div>
 
           <div className="work-grid">
-            {visible.map((project) => (
-              <a
-                key={project.name}
-                className="work-card"
-                href={project.href}
-                target={project.href.startsWith("http") ? "_blank" : undefined}
-                rel={project.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                aria-label={`View ${project.name} project${project.href.startsWith("http") ? " (opens in a new tab)" : ""}`}
-              >
+            {visible.map((project) => {
+              const external = project.href?.startsWith("http");
+              const thumb = (
                 <div className="work-thumb" style={{ "--hue": project.hue } as CSSProperties} aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.image} alt="" loading="lazy" />
+                  {project.video ? (
+                    <video
+                      className="work-video"
+                      src={project.video}
+                      poster={project.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                    />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={project.image} alt="" loading="lazy" />
+                  )}
                   <span className="work-thumb-tag">{selected ? selected.label : project.name}</span>
                 </div>
+              );
+              const meta = (
                 <div className="work-meta">
                   <h4>{project.name}</h4>
                   <p>{project.description}</p>
-                  <span className="work-link">View site <ArrowIcon /></span>
+                  <span className="work-link">
+                    {project.linkLabel ?? "View site"} <ArrowIcon />
+                  </span>
                 </div>
-              </a>
-            ))}
+              );
+
+              return project.href ? (
+                <a
+                  key={project.name}
+                  className="work-card"
+                  href={project.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  aria-label={`View ${project.name}${external ? " (opens in a new tab)" : ""}`}
+                >
+                  {thumb}
+                  {meta}
+                </a>
+              ) : (
+                <div key={project.name} className="work-card">
+                  {thumb}
+                  {meta}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
