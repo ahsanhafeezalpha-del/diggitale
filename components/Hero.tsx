@@ -25,9 +25,11 @@ export default function Hero() {
               Your digital growth partner
             </p>
             <h1 className="l c" style={{ "--x": 62.6, "--y": -167.3 } as CSSProperties}>
-              <span className="sx" style={{ "--sx": 0.9431 } as CSSProperties}>Digital that works</span>
+              <span className="sx" style={{ "--sx": 0.9431 } as CSSProperties}>We build premium digital </span>
               <br />
-              <span className="sx" style={{ "--sx": 0.9792 } as CSSProperties}>as hard as you do.</span>
+              <span className="sx" style={{ "--sx": 0.9792 } as CSSProperties}> experiences that earn trust</span>
+              <br />
+              <span className="sx" style={{ "--sx": 0.9792 } as CSSProperties}>  and convert.</span>
             </h1>
 
             <div className="tagrow">

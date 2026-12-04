@@ -37,10 +37,9 @@ export default function Features() {
       <div className="section-inner">
         <Reveal className="section-head">
           <p className="kicker">What we do</p>
-          <h2 className="h2">Everything your brand needs to grow online.</h2>
+          <h2 className="h2">Six disciplines. One standard.</h2>
           <p className="lede">
-            One team for the whole journey — strategy, design, development and the marketing that
-            puts your work in front of the right people.
+           From first strategy sketch to production deploy and beyond, we deliver premium, measurable work across every layer of your digital presence with fintech-grade craft..
           </p>
         </Reveal>
 

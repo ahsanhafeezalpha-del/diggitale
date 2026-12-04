@@ -18,7 +18,7 @@ const plans: Plan[] = [
   {
     name: "Starter",
     tagline: "A sharp, fast site for a business ready to be found.",
-    price: { project: "$499", retainer: "Let's talk" },
+    price: { project: "$4999", retainer: "Let's talk" },
     period: "one-time",
     cta: "Get started",
     featured: false,
@@ -33,7 +33,7 @@ const plans: Plan[] = [
   {
     name: "Growth",
     tagline: "Build, launch and market — without juggling vendors.",
-    price: { project: "$1,499", retainer: "$499/mo" },
+    price: { project: "$1,4999", retainer: "$4999/mo" },
     period: "project",
     cta: "Get a quote",
     featured: true,
