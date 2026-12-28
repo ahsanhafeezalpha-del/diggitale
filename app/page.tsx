@@ -3,8 +3,9 @@ import TrustBar from "@/components/TrustBar";
 import Features from "@/components/Features";
 import Approach from "@/components/Approach";
 import Work from "@/components/Work";
+import Results from "@/components/Results";
 import Process from "@/components/Process";
-import Pricing from "@/components/Pricing";
+import Testimonials from "@/components/Testimonials";
 import FinalCta from "@/components/FinalCta";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -18,8 +19,9 @@ export default function HomePage() {
         <Features />
         <Approach />
         <Work />
+        <Results />
         <Process />
-        <Pricing />
+        <Testimonials />
         <FinalCta />
       </main>
       <SiteFooter />

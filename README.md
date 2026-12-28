@@ -30,7 +30,8 @@ components/
   Approach.tsx        design → build → grow split
   Work.tsx            category-first portfolio with live project links (client)
   Process.tsx         four-step process band
-  Pricing.tsx         packages with one-time / retainer toggle (client)
+  Results.tsx         KPI figures and portfolio/growth charts
+  Testimonials.tsx    client testimonial cards
   FinalCta.tsx        contact panel
   SiteFooter.tsx      services, work and contact details
   Icons.tsx           inline SVG set
@@ -56,8 +57,18 @@ plays its provided video on the card.
 ## Contact details
 
 - Info: `Info@digggitale.com`
-- Pricing: `Sale@digggitale.com`
-- Phone / WhatsApp: `+92 307 2793796`
+
+Phone numbers and pricing packages are intentionally omitted. The "Get a quote" CTA and
+"Let's grow your business" panel both lead to `mailto:Info@digggitale.com`.
+
+## Figures and testimonials
+
+`components/Results.tsx` derives its project, industry and service-mix figures directly from the
+`categories` array in `components/Work.tsx`, so they stay accurate when you add projects. The
+growth-curve SVG is an illustrative model (labelled as such on the page) — replace it with
+verified client analytics when available. `components/Testimonials.tsx` currently holds sample
+quotes marked `TODO`; replace the `testimonials` array with approved client feedback before
+publishing.
 
 ## Design units
 

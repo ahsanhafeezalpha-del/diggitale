@@ -94,7 +94,7 @@ export default function SiteHeader() {
         <a
           className="cta l t r"
           style={{ "--x": 58, "--y": 30 } as CSSProperties}
-          href="#pricing"
+          href="#final"
         >
           <span>Get a quote</span>
           <span className="knob">

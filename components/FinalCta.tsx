@@ -17,13 +17,11 @@ export default function FinalCta() {
               <a className="btn" href="mailto:Info@digggitale.com">
                 Email us <ChevronIcon />
               </a>
-              <a className="btn btn-ghost" href="tel:+923072793796">
-                Call / WhatsApp <ArrowIcon />
+              <a className="btn btn-ghost" href="#work">
+                See our work <ArrowIcon />
               </a>
             </div>
-            <p className="final-note">
-              Info@digggitale.com · Pricing: Sale@digggitale.com · +92 307 2793796
-            </p>
+            <p className="final-note">Info@digggitale.com</p>
           </div>
         </Reveal>
       </div>

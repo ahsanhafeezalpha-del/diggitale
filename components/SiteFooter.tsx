@@ -25,8 +25,7 @@ const columns = [
     title: "Contact",
     links: [
       { label: "Info@digggitale.com", href: "mailto:Info@digggitale.com" },
-      { label: "Sale@digggitale.com", href: "mailto:Sale@digggitale.com" },
-      { label: "+92 307 2793796", href: "tel:+923072793796" },
+      { label: "Start a project", href: "#final" },
     ],
   },
 ];
