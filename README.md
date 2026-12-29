@@ -111,7 +111,7 @@ publishing.
 - `app/opengraph-image.tsx`: generated 1200×630 branded social preview card.
 - `app/robots.ts` and `app/sitemap.ts`: auto-generated `/robots.txt` and `/sitemap.xml`.
 - Project screenshots have descriptive `alt` text; the hero background video uses
-  `preload="metadata"` to keep LCP fast.
+  `preload="none"` with a tiny preloaded WebP poster to keep LCP fast.
 
 Sample testimonials in `components/Testimonials.tsx` are intentionally excluded from review
 structured data until real, approved client quotes are added.
@@ -121,17 +121,27 @@ structured data until real, approved client quotes are added.
 - All four routes and the SEO routes are server-rendered to static HTML at build time
   (`export const dynamic = "force-static"`), so requests are served straight from cache with no
   server-side render work per visitor.
-- Only interactive islands ship client JavaScript (`SiteHeader`, `HeroVideo`, `Entrance`, `Reveal`,
-  `Work`, `ContactPanel`). `Results` and the rest of the page are Server Components; home First
-  Load JS is ~107 kB.
+- Only interactive islands ship client JavaScript (`SiteHeader`, `HeroVideo`, `Reveal`, `Work`,
+  `ContactPanel`). `Results` and the rest of the page are Server Components; home First
+  Load JS is ~106 kB.
+- `app/globals.css` is inlined into `<head>` by `app/layout.tsx` (read at build time), so the
+  initial render has **no render-blocking stylesheet request** or critical-request chain; the
+  whole first view arrives in the HTML document (~23 kB brotli).
 - `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
   assets, and `public, max-age=60, s-maxage=3600, stale-while-revalidate=86400` for HTML pages
   (instant repeat visits + CDN caching with background refresh). Also enables gzip/brotli
   compression and removes `X-Powered-By`.
 - Cloudinary URLs in `lib/portfolio.ts` go through `cld()`, which adds `f_auto,q_auto` so the CDN
   negotiates WebP/AVIF and optimal quality without a Next image server. All below-fold images use
-  `loading="lazy"` and `decoding="async"`; the hero video uses `preload="metadata"`.
-- `app/layout.tsx` preconnects to Google Fonts, CloudFront (hero plate) and Cloudinary.
+  `loading="lazy"` and `decoding="async"`.
+- LCP optimisations: self-hosted variable Inter (`public/fonts/inter-latin.woff2`, 48 kB) with
+  `@font-face` in `app/globals.css` — no render-blocking Google Fonts stylesheet; `public/hero-poster.webp`
+  (18 kB vs the original 968 kB PNG) preloaded at `fetchPriority="high"`; the exact original WAAPI
+  entrance timeline is inlined in `app/layout.tsx` so the hero never waits for React hydration;
+  the 4.7 MB hero video loads only on desktop or after load + 1.2 s on mobile, and is skipped
+  entirely for Save-Data / slow-2g / reduced-motion users.
+- No unused `preconnect` hints: the hero poster and font are same-origin preloads, and external
+  media loads after LCP.
 - `app/globals.css` uses `content-visibility: auto` with `contain-intrinsic-size` on scrolling
   sections so offscreen sections skip layout/paint work on first load.
 

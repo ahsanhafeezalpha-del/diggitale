@@ -62,7 +62,7 @@ export default function Testimonials() {
           {testimonials.map((item, index) => (
             <Reveal key={item.initials} delay={index * 90}>
               <figure className="quote-card">
-                <div className="quote-stars" aria-label="5 out of 5 stars">
+                <div className="quote-stars" role="img" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, star) => (
                     <StarIcon key={star} />
                   ))}

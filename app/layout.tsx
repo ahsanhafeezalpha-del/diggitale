@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
-import "./globals.css";
+
+/* The entire stylesheet is ~9 kB gzipped. Inlining it in <head> removes the
+   render-blocking CSS request and its network chain from the critical path. */
+const GLOBAL_CSS = readFileSync(
+  path.join(process.cwd(), "app", "globals.css"),
+  "utf8"
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -120,8 +128,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
-        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <style dangerouslySetInnerHTML={{ __html: GLOBAL_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />
       </head>
       <body>
