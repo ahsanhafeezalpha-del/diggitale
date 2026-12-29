@@ -1,25 +1,27 @@
+import PageNav from "@/components/PageNav";
 import Hero from "@/components/Hero";
 import TrustBar from "@/components/TrustBar";
-import Features from "@/components/Features";
-import Approach from "@/components/Approach";
-import Work from "@/components/Work";
 import Results from "@/components/Results";
+import Approach from "@/components/Approach";
+import Standards from "@/components/Standards";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
 import FinalCta from "@/components/FinalCta";
 import SiteFooter from "@/components/SiteFooter";
+import StructuredData from "@/components/StructuredData";
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData />
       <a className="skip-link" href="#main">Skip to content</a>
-      <Hero />
+      <PageNav current="home" />
+      <Hero showHeader={false} />
       <main id="main">
         <TrustBar />
-        <Features />
-        <Approach />
-        <Work />
         <Results />
+        <Approach />
+        <Standards />
         <Process />
         <Testimonials />
         <FinalCta />

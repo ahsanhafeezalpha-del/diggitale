@@ -7,7 +7,7 @@ import { PlayIcon, ShieldIcon, ChevronIcon } from "./Icons";
 const POSTER =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105822_bf7c2d53-9957-4521-bbbf-7c1ab7a70130.png";
 
-export default function Hero() {
+export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
   return (
     <div className="page" id="top">
       <div className="card">
@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="tint" />
 
         <div className="stack">
-          <SiteHeader />
+          {showHeader && <SiteHeader />}
 
           <div className="hero-blk">
             <p
@@ -70,7 +70,7 @@ export default function Hero() {
               </div>
               <span className="slash l b" style={{ "--x": 418, "--y": 76 } as CSSProperties} />
               <div className="stat">
-                <span className="num l b sx" style={{ "--x": 480, "--y": 60.4, "--sx": 0.9858 } as CSSProperties}>5</span>
+                <span className="num l b sx" style={{ "--x": 480, "--y": 60.4, "--sx": 0.9858 } as CSSProperties}>13</span>
                 <span className="lbl l b sx" style={{ "--x": 716, "--y": 96.7, "--sx": 0.9209 } as CSSProperties}>
                   Industries in<br />our portfolio
                 </span>

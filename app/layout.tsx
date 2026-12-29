@@ -1,27 +1,61 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "diggitale — Websites, Apps & Growth That Move Business",
-  description:
-    "diggitale is a digital agency building websites, mobile apps, UI/UX, SEO, social media and Meta/Google Ads campaigns that help businesses grow.",
-  applicationName: "diggitale",
-  authors: [{ name: "diggitale" }],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Digital agency",
   keywords: [
     "diggitale",
-    "web development",
+    "digital agency",
+    "web development agency",
     "mobile app development",
     "UI UX design",
-    "SEO",
+    "SEO services",
     "social media marketing",
     "Meta ads",
-    "Google Ads",
+    "Google Ads management",
+    "e-commerce development",
+    "voice agents",
+    "AI automation",
   ],
+  alternates: {
+    canonical: "/",
+    languages: { en: "/" },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "diggitale — Digital that works as hard as you do",
-    description: "Websites, apps, SEO and ads — built to grow your business.",
     type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
@@ -46,7 +80,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=block"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />

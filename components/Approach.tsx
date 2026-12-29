@@ -45,7 +45,7 @@ export default function Approach() {
               </li>
             ))}
           </ul>
-          <a className="btn btn-ghost" href="#work">
+          <a className="btn btn-ghost" href="/projects">
             See our work <ArrowIcon />
           </a>
         </Reveal>

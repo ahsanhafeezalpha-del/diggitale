@@ -37,9 +37,10 @@ export default function Features() {
       <div className="section-inner">
         <Reveal className="section-head">
           <p className="kicker">What we do</p>
-          <h2 className="h2">Six disciplines. One standard.</h2>
+          <h2 className="h2">Five disciplines. One standard.</h2>
           <p className="lede">
-           From first strategy sketch to production deploy and beyond, we deliver premium, measurable work across every layer of your digital presence with fintech-grade craft..
+            From first strategy sketch to production deploy and beyond, we deliver measurable work
+            across every layer of your digital presence.
           </p>
         </Reveal>
 
@@ -53,7 +54,7 @@ export default function Features() {
                   <div className="f-icon"><Icon /></div>
                   <h3 className="f-title">{service.title}</h3>
                   <p className="f-body">{service.body}</p>
-                  <a className="f-link" href="#work">
+                  <a className="f-link" href="/projects">
                     See it in action <ArrowIcon />
                   </a>
                 </article>
@@ -61,6 +62,12 @@ export default function Features() {
             );
           })}
         </div>
+
+        <Reveal className="featured-actions">
+          <a className="btn btn-ghost" href="/services">
+            Explore all services <ArrowIcon />
+          </a>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,31 +1,35 @@
 import { BrandMark } from "./Icons";
+import { SITE_EMAIL } from "@/lib/site";
 
 const columns = [
   {
     title: "Services",
     links: [
-      { label: "Web development", href: "#services" },
-      { label: "Mobile apps", href: "#services" },
-      { label: "UI/UX design", href: "#services" },
-      { label: "SEO & social media", href: "#services" },
-      { label: "Meta & Google Ads", href: "#services" },
+      { label: "Web development", href: "/services#web-development" },
+      { label: "Mobile apps", href: "/services#mobile-app-development" },
+      { label: "UI/UX design", href: "/services#ui-ux-design" },
+      { label: "SEO & social media", href: "/services#seo-social-media" },
+      { label: "Meta & Google Ads", href: "/services#meta-google-ads" },
+      { label: "Voice Agents & AI", href: "/services#voice-ai-automation" },
     ],
   },
   {
     title: "Work",
     links: [
-      { label: "Food & Hospitality", href: "#work" },
-      { label: "Fitness", href: "#work" },
-      { label: "Real Estate", href: "#work" },
-      { label: "E-commerce", href: "#work" },
-      { label: "Portfolio", href: "#work" },
+      { label: "All projects", href: "/projects" },
+      { label: "Food & Hospitality", href: "/projects" },
+      { label: "Fitness", href: "/projects" },
+      { label: "Real Estate", href: "/projects" },
+      { label: "E-commerce", href: "/projects" },
+      { label: "Results & figures", href: "/#results" },
     ],
   },
   {
     title: "Contact",
     links: [
-      { label: "Info@digggitale.com", href: "mailto:Info@digggitale.com" },
-      { label: "Start a project", href: "#final" },
+      { label: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
+      { label: "Start a project", href: "/contact" },
+      { label: "Client voices", href: "/#testimonials" },
     ],
   },
 ];
@@ -35,7 +39,7 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <a className="footer-logo" href="#top" aria-label="diggitale home">
+          <a className="footer-logo" href="/" aria-label="diggitale home">
             <BrandMark />
             <span>diggitale</span>
           </a>

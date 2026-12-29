@@ -1,10 +1,14 @@
 "use client";
 
 import Reveal from "./Reveal";
-import { categories } from "./Work";
+import { categories, totalProjects } from "@/lib/portfolio";
 import type { CSSProperties } from "react";
 
-const totalProjects = categories.reduce((sum, category) => sum + category.projects.length, 0);
+const allProjects = categories.flatMap((category) => category.projects);
+const liveLinks = allProjects.filter(
+  (project) => project.href && !project.href.startsWith("https://example.com")
+).length;
+const previews = allProjects.filter((project) => project.video).length;
 
 const kpis = [
   {
@@ -20,16 +24,16 @@ const kpis = [
     sub: "From food tech to AI",
   },
   {
+    value: String(liveLinks),
+    suffix: "",
+    label: "Verifiable live links",
+    sub: "Sites, apps & releases",
+  },
+  {
     value: "5",
     suffix: "+",
     label: "Core services",
     sub: "Design, code & growth",
-  },
-  {
-    value: "04",
-    suffix: "",
-    label: "Delivery steps",
-    sub: "Discover through grow",
   },
 ];
 
@@ -218,8 +222,8 @@ export default function Results() {
               </div>
 
               <p className="chart-foot">
-                Pulled directly from the portfolio on this page — updates automatically as new
-                projects are added.
+                Plus {previews} playable game preview. Pulled directly from our project catalogue —
+                updates automatically as new work is added. <a className="inline-link" href="/projects">Browse all work</a>
               </p>
             </div>
           </Reveal>

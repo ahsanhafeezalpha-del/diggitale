@@ -17,7 +17,7 @@ export default function FinalCta() {
               <a className="btn" href="mailto:Info@digggitale.com">
                 Email us <ChevronIcon />
               </a>
-              <a className="btn btn-ghost" href="#work">
+              <a className="btn btn-ghost" href="/projects">
                 See our work <ArrowIcon />
               </a>
             </div>

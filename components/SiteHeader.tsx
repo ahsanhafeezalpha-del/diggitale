@@ -84,19 +84,19 @@ export default function SiteHeader() {
           <i className="n-home">
             <HomeIcon />
           </i>
-          <a className="n-explore" href="#services">Explore</a>
+          <a className="n-explore" href="/services">Services</a>
           <hr className="n-div" />
           <i className="n-grid">
             <GridIcon />
           </i>
-          <a className="n-product" href="#work">Product</a>
+          <a className="n-product" href="/projects">Projects</a>
         </nav>
         <a
           className="cta l t r"
           style={{ "--x": 58, "--y": 30 } as CSSProperties}
-          href="#final"
+          href="/contact"
         >
-          <span>Get a quote</span>
+          <span>Contact us</span>
           <span className="knob">
             <ChevronIcon />
           </span>
