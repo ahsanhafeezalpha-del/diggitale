@@ -66,6 +66,7 @@ export const viewport: Viewport = {
   themeColor: "#E6EDF6",
 };
 
+/* Adds the pre-paint class before the body parses so the hero never flashes. */
 const PRE_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');
   if(!('animate' in Element.prototype))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -73,21 +74,67 @@ const PRE_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('
   setTimeout(function(){d.classList.remove('pre')},4000);
 })();`;
 
+/* Exact original WAAPI entrance timeline, inlined at the end of the body so it
+   starts as soon as the DOM is parsed — without waiting for React hydration. */
+const ENTRANCE_SCRIPT = `(function(){var d=document.documentElement;
+  if(!d.classList.contains('pre'))return;
+  var EXPO="cubic-bezier(.16,1,.3,1)",SOFT="cubic-bezier(.22,.7,.25,1)",GLASS="cubic-bezier(.2,.75,.28,1)";
+  var s=matchMedia("(max-width: 640px)").matches?0.86:1,running=[];
+  function el(t){return typeof t==="string"?document.querySelector(t):t}
+  function go(t,frames,dur,delay,easing){if(!t)return;running.push(t.animate(frames,{duration:dur*s,delay:delay*s,easing:easing,fill:"both"}))}
+  function rise(t,delay,dur){go(el(t),[{clipPath:"inset(100% 0 -14% 0)",translate:"0 .16em"},{clipPath:"inset(-18% 0 -14% 0)",translate:"0 0"}],dur,delay,EXPO)}
+  function lift(t,delay,dist,dur){go(el(t),[{opacity:0,translate:"0 "+dist},{opacity:1,translate:"0 0"}],dur,delay,SOFT)}
+  function settle(t,delay,dur,from,dist){go(el(t),[{opacity:0,scale:from,translate:"0 "+dist},{opacity:1,scale:1,translate:"0 0"}],dur,delay,GLASS)}
+  function anim(t,frames,delay,dur,easing){go(el(t),frames,delay,dur,easing)}
+  lift(".brand",60,".55em",600);
+  settle(".nav",150,700,0.99,".5em");
+  settle(".cta",200,700,0.985,".5em");
+  settle(".burger",150,700,0.9,".4em");
+  lift(".eyebrow",300,".8em",520);
+  var lines=document.querySelectorAll("h1 .sx");
+  rise(lines[0],380,980);rise(lines[1],470,980);
+  settle(".play",720,640,0.88,".3em");
+  lift(".tag",770,".7em",560);
+  settle(".panel",800,880,0.982,"1.4em");
+  anim(".shield",[{scale:0.86},{scale:1}],700,1020,EXPO);
+  anim(".dot",[{scale:0},{scale:1}],520,1080,EXPO);
+  anim(".track i",[{scale:"0 1"},{scale:"1 1"}],820,1120,EXPO);
+  var nums=document.querySelectorAll(".num"),lbls=document.querySelectorAll(".lbl");
+  rise(nums[0],920,860);rise(nums[1],990,860);
+  lift(lbls[0],1030,".6em",520);lift(lbls[1],1075,".6em",520);
+  anim(".slash",[{scale:"1 0"},{scale:"1 1"}],700,1010,EXPO);
+  settle(".meet",1140,820,0.985,"1.2em");
+  Promise.all(running.map(function(a){return a.finished.catch(function(){})})).then(function(){
+    d.classList.remove("pre");running.forEach(function(a){a.cancel()});running.length=0;
+  });
+})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          href="/fonts/inter-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/hero-poster.webp"
+          as="image"
+          type="image/webp"
+          fetchPriority="high"
+        />
         <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
         <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script dangerouslySetInnerHTML={{ __html: ENTRANCE_SCRIPT }} />
+      </body>
     </html>
   );
 }

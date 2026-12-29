@@ -1,11 +1,9 @@
 import type { CSSProperties } from "react";
 import SiteHeader from "./SiteHeader";
 import HeroVideo from "./HeroVideo";
-import Entrance from "./Entrance";
 import { PlayIcon, ShieldIcon, ChevronIcon } from "./Icons";
 
-const POSTER =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105822_bf7c2d53-9957-4521-bbbf-7c1ab7a70130.png";
+const POSTER = "/hero-poster.webp";
 
 export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
   return (
@@ -88,7 +86,6 @@ export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
           </div>
         </div>
       </div>
-      <Entrance />
     </div>
   );
 }
