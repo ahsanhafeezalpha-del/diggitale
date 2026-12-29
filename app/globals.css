@@ -44,11 +44,11 @@ body{
 .sx{display:inline-block;transform-origin:left top;transform:scaleX(var(--sx,1))}
 
 /* ============================================================
-   Background video plate
+   Hero poster backdrop
    ============================================================ */
 .bg{position:absolute;left:-2px;top:-2px;
-  width:calc(100vw + 4px);height:calc(100vh + 4px);
-  z-index:0;background-position:50% 50%;background-size:cover;background-repeat:no-repeat;
+  width:calc(100vw + 4px);height:calc(100vh + 4px);object-fit:cover;object-position:50% 50%;
+  z-index:0;
   filter:brightness(1.006) saturate(.965);transform:scale(1.002)}
 @supports (height:100dvh){.bg{height:calc(100dvh + 4px)}}
 .tint{position:absolute;inset:0;background:rgba(255,249,240,.05);z-index:1;pointer-events:none}

@@ -2,10 +2,14 @@ const POSTER = "/hero-poster.webp";
 
 export default function HeroBackdrop() {
   return (
-    <div
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       className="bg"
+      src={POSTER}
+      alt=""
       aria-hidden="true"
-      style={{ backgroundImage: `url("${POSTER}")` }}
+      fetchPriority="high"
+      decoding="async"
     />
   );
 }
