@@ -41,7 +41,7 @@ app/
 components/
   Hero.tsx              hero comp with agency copy
   SiteHeader.tsx        brand, burger, nav pill and CTA (client)
-  HeroVideo.tsx         server-rendered background video/poster
+  HeroBackdrop.tsx     server-rendered hero poster image
   PageNav.tsx           shared sticky top navigation for every page
   PageHero.tsx          shared intro hero for subpages
   TrustBar.tsx          project name strip
@@ -110,8 +110,8 @@ publishing.
   no invented reviews or pricing.
 - `app/opengraph-image.tsx`: generated 1200×630 branded social preview card.
 - `app/robots.ts` and `app/sitemap.ts`: auto-generated `/robots.txt` and `/sitemap.xml`.
-- Project screenshots have descriptive `alt` text; the hero background video uses
-  `preload="none"` with a tiny preloaded WebP poster to keep LCP fast.
+- Project screenshots have descriptive `alt` text; the hero uses a compact preloaded WebP
+  poster instead of a background video.
 
 Sample testimonials in `components/Testimonials.tsx` are intentionally excluded from review
 structured data until real, approved client quotes are added.
@@ -121,10 +121,9 @@ structured data until real, approved client quotes are added.
 - The homepage is generated as standalone HTML during `npm run build`. The build script renders
   the production page, removes Next.js bootstrap/flight scripts, and writes `public/home.html`;
   production rewrites `/` to that file. Its links use normal full-page navigation, and no Next.js
-  JavaScript chunks are downloaded for the homepage. JSON-LD and the small desktop-video loader
-  are retained.
+  JavaScript chunks are downloaded for the homepage. JSON-LD is retained.
 - Other routes remain static Next.js pages. `SiteHeader`, `Work` and `ContactPanel` are the
-  interactive client components; `HeroVideo` and `Reveal` are server-rendered.
+  interactive client components; `HeroBackdrop` and `Reveal` are server-rendered.
 - `app/globals.css` is emitted as a Next.js stylesheet asset. The self-hosted font and hero poster
   are preloaded, with the poster prioritized for first paint.
 - `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
@@ -136,10 +135,10 @@ structured data until real, approved client quotes are added.
   `loading="lazy"` and `decoding="async"`.
 - LCP optimisations: self-hosted variable Inter (`public/fonts/inter-latin.woff2`, 48 kB) with
   `@font-face` in `app/globals.css`; `public/hero-poster.webp` (18 kB vs the original 968 kB PNG)
-  is preloaded at `fetchPriority="high"`. The 4.7 MB background video is poster-only on mobile
-  and delayed on desktop; Save-Data, slow-2g and reduced-motion users keep the poster.
+  is preloaded at high priority. The hero stays on this poster at every viewport, avoiding the
+  4.7 MB video download and its ongoing visual updates.
 - No unused `preconnect` hints: the hero poster and font are same-origin preloads, and external
-  media loads after LCP.
+  project media is below the fold.
 - `app/globals.css` uses `content-visibility: auto` with `contain-intrinsic-size` on scrolling
   sections and CSS view timelines for scroll reveals, without a client observer.
 

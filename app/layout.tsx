@@ -66,20 +66,6 @@ export const viewport: Viewport = {
   themeColor: "#E6EDF6",
 };
 
-const VIDEO_SCRIPT = `(function(){var v=document.querySelector(".bg[data-src]");if(!v)return;
-  var q=matchMedia("(prefers-reduced-motion: reduce)"),c=navigator.connection;
-  if(q.matches||matchMedia("(max-width: 899px)").matches||
-    c&&(c.saveData||c.effectiveType==="2g"||c.effectiveType==="slow-2g"))return;
-  function sync(){if(q.matches||document.hidden){v.pause();if(q.matches)v.currentTime=0}
-    else if(v.hasAttribute("src"))void v.play().catch(function(){})}
-  function attach(){if(!v.hasAttribute("src")){v.src=v.dataset.src;v.load()}sync()}
-  function schedule(){setTimeout(attach,1200)}
-  if(document.readyState==="complete")schedule();else addEventListener("load",schedule,{once:true});
-  q.addEventListener("change",sync);
-  document.addEventListener("visibilitychange",sync);
-  v.addEventListener("canplay",sync);
-})();`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -94,7 +80,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <script id="hero-video-loader" dangerouslySetInnerHTML={{ __html: VIDEO_SCRIPT }} />
       </body>
     </html>
   );

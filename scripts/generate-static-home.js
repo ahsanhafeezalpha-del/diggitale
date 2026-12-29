@@ -52,13 +52,7 @@ async function generateStaticHomepage() {
 
     html = html
       .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attributes) => {
-        if (
-          /\bid=["']hero-video-loader["']/i.test(attributes) ||
-          /\btype=["']application\/ld\+json["']/i.test(attributes)
-        ) {
-          return tag;
-        }
-        return "";
+        return /\btype=["']application\/ld\+json["']/i.test(attributes) ? tag : "";
       })
       .replace(/<link\b(?=[^>]*\brel=["']modulepreload["'])[^>]*>/gi, "")
       .replace(/<link\b(?=[^>]*\bas=["']script["'])[^>]*>/gi, "");

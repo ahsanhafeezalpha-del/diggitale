@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import SiteHeader from "./SiteHeader";
-import HeroVideo from "./HeroVideo";
+import HeroBackdrop from "./HeroBackdrop";
 import { PlayIcon, ShieldIcon, ChevronIcon } from "./Icons";
 
 const POSTER = "/hero-poster.webp";
@@ -9,7 +9,7 @@ export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
   return (
     <div className="page" id="top">
       <div className="card">
-        <HeroVideo />
+        <HeroBackdrop />
         <div className="tint" />
 
         <div className="stack">
@@ -82,7 +82,6 @@ export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
                   alt=""
                   style={{ objectPosition: "60% 50%" }}
                   src={POSTER}
-                  fetchPriority="high"
                   decoding="async"
                 />
               </span>
