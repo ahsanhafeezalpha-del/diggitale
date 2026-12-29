@@ -5,6 +5,8 @@ import ContactPanel from "@/components/ContactPanel";
 import SiteFooter from "@/components/SiteFooter";
 import BreadcrumbData from "@/components/BreadcrumbData";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Contact us",
   description:

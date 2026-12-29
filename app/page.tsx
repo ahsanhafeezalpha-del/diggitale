@@ -10,6 +10,9 @@ import FinalCta from "@/components/FinalCta";
 import SiteFooter from "@/components/SiteFooter";
 import StructuredData from "@/components/StructuredData";
 
+/* Pure static SSR: pre-rendered to HTML at build time, served from cache. */
+export const dynamic = "force-static";
+
 export default function HomePage() {
   return (
     <>

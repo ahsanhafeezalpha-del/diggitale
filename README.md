@@ -117,6 +117,28 @@ publishing.
 Sample testimonials in `components/Testimonials.tsx` are intentionally excluded from review
 structured data until real, approved client quotes are added.
 
+## Performance, SSR & caching
+
+- All four routes and the SEO routes are server-rendered to static HTML at build time
+  (`export const dynamic = "force-static"`), so requests are served straight from cache with no
+  server-side render work per visitor.
+- Only interactive islands ship client JavaScript (`SiteHeader`, `HeroVideo`, `Entrance`, `Reveal`,
+  `Work`, `ContactPanel`). `Results` and the rest of the page are Server Components; home First
+  Load JS is ~107 kB.
+- `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
+  assets, and `public, max-age=60, s-maxage=3600, stale-while-revalidate=86400` for HTML pages
+  (instant repeat visits + CDN caching with background refresh). Also enables gzip/brotli
+  compression and removes `X-Powered-By`.
+- Cloudinary URLs in `lib/portfolio.ts` go through `cld()`, which adds `f_auto,q_auto` so the CDN
+  negotiates WebP/AVIF and optimal quality without a Next image server. All below-fold images use
+  `loading="lazy"` and `decoding="async"`; the hero video uses `preload="metadata"`.
+- `app/layout.tsx` preconnects to Google Fonts, CloudFront (hero plate) and Cloudinary.
+- `app/globals.css` uses `content-visibility: auto` with `contain-intrinsic-size` on scrolling
+  sections so offscreen sections skip layout/paint work on first load.
+
+Run only one Next process at a time: `npm run dev` for development, or `npm run build && npm start`
+for production caching. Running both against the same `.next` directory corrupts its chunks.
+
 ## Design units
 
 - `--u` is the original hero unit: `min(100vw / 1280, 100vh / 960)` with a `100dvh` override.

@@ -15,6 +15,15 @@ import {
   SparkIcon,
 } from "@/components/Icons";
 
+/* Cloudinary CDN optimisation: f_auto negotiates WebP/AVIF, q_auto balances
+   quality and bytes. Applied at the URL level so no Next image server is needed. */
+const cld = (url: string) =>
+  url.replace(
+    /\/upload\/([^/]*\/)?(v\d+\/)/,
+    (_match, transform: string | undefined, version: string) =>
+      `/upload/${transform ? `${transform.replace(/\/$/, "")},` : ""}f_auto,q_auto/${version}`
+  );
+
 export type Project = {
   name: string;
   description: string;
@@ -55,7 +64,7 @@ export const categories: Category[] = [
         description: "Menu, online ordering and a smooth checkout for a pizza kitchen.",
         href: "https://pizza-psi-eight.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234743.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234743.png"),
         hue: 14,
       },
       {
@@ -63,7 +72,7 @@ export const categories: Category[] = [
         description: "Chinese restaurant site with menu, ordering and delivery flow.",
         href: "https://chinfood.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234906.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234906.png"),
         hue: 148,
       },
     ],
@@ -80,7 +89,7 @@ export const categories: Category[] = [
         description: "Memberships, class schedules and member progress tracking.",
         href: "https://mindora-ashy.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323857/Screenshot_2026-12-03_234803.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323857/Screenshot_2026-12-03_234803.png"),
         hue: 212,
       },
       {
@@ -88,7 +97,7 @@ export const categories: Category[] = [
         description: "A second fitness experience with bookings and member journeys.",
         href: "https://fitnessecenter.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323854/Screenshot_2026-12-03_234932.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323854/Screenshot_2026-12-03_234932.png"),
         hue: 224,
       },
     ],
@@ -105,7 +114,7 @@ export const categories: Category[] = [
         description: "Property listings, smart filters and lead capture that converts.",
         href: "https://real-estate-kappa-gules-83.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323857/Screenshot_2026-12-03_234830.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323857/Screenshot_2026-12-03_234830.png"),
         hue: 266,
       },
     ],
@@ -122,7 +131,7 @@ export const categories: Category[] = [
         description: "Complete mobile store with cart, checkout and an admin panel.",
         href: "https://mobilehub-nine.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323855/Screenshot_2026-12-03_234959.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323855/Screenshot_2026-12-03_234959.png"),
         hue: 192,
       },
     ],
@@ -139,7 +148,7 @@ export const categories: Category[] = [
         description: "A personal brand portfolio built to make a creative stand out.",
         href: "https://personify-seven.vercel.app/",
         image:
-          "https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234716.png",
+          cld("https://res.cloudinary.com/etod5oub/image/upload/v1796323856/Screenshot_2026-12-03_234716.png"),
         hue: 322,
       },
     ],
@@ -156,7 +165,7 @@ export const categories: Category[] = [
         description: "Learning management system with courses, lessons and progress tracking.",
         href: "https://edu-front-end-xi.vercel.app/",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765044833/adrn23zymybkpv1ayb2s.png",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/v1765044833/adrn23zymybkpv1ayb2s.png"),
         hue: 32,
       },
     ],
@@ -173,7 +182,7 @@ export const categories: Category[] = [
         description: "Video streaming platform with channels, feeds and playback.",
         href: "https://tune-in-frontend.vercel.app/",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765089485/Screenshot_2025-12-07_113612_qoy8ot.png",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/v1765089485/Screenshot_2025-12-07_113612_qoy8ot.png"),
         hue: 282,
       },
     ],
@@ -190,7 +199,7 @@ export const categories: Category[] = [
         description: "AI chatbot with a clean conversational interface.",
         href: "https://complete-quick-gpt.vercel.app/",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1772795753/Screenshot_2026-03-06_161242_d4viu4.png",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/v1772795753/Screenshot_2026-03-06_161242_d4viu4.png"),
         hue: 174,
       },
     ],
@@ -207,7 +216,7 @@ export const categories: Category[] = [
         description: "Uber-style ride booking with requests, drivers and trip tracking.",
         href: "https://uber-frontend-navy.vercel.app/",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765101678/Screenshot_2025-12-07_145908_ljclvd.png",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/v1765101678/Screenshot_2025-12-07_145908_ljclvd.png"),
         hue: 42,
       },
     ],
@@ -225,7 +234,7 @@ export const categories: Category[] = [
         href: "https://github.com/AhsanHafeez-dev/HealthHarbour/releases/tag/trial",
         linkLabel: "View release",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/c_crop,w_1080,h_608,ar_16:9/v1765124077/title_w4xblq.jpg",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/c_crop,w_1080,h_608,ar_16:9/v1765124077/title_w4xblq.jpg"),
         hue: 158,
       },
     ],
@@ -241,9 +250,9 @@ export const categories: Category[] = [
         name: "Geometry Wars",
         description: "Desktop arcade game with fast-paced geometric combat.",
         image:
-          "https://res.cloudinary.com/dpsqzixmj/image/upload/v1765125510/Screenshot_2025-12-07_213619_ckyldp.png",
+          cld("https://res.cloudinary.com/dpsqzixmj/image/upload/v1765125510/Screenshot_2025-12-07_213619_ckyldp.png"),
         video:
-          "https://res.cloudinary.com/dpsqzixmj/video/upload/v1765157153/Screen_Recording_2025-12-08_062159_un2lwa.mp4",
+          cld("https://res.cloudinary.com/dpsqzixmj/video/upload/v1765157153/Screen_Recording_2025-12-08_062159_un2lwa.mp4"),
         linkLabel: "Watch preview",
         hue: 344,
       },

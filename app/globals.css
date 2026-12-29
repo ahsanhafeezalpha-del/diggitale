@@ -325,7 +325,8 @@ html.pre .dot{scale:0}
    LANDING SECTIONS — same language, measured in --su
    ============================================================ */
 .section,.section *{box-sizing:border-box}
-.section{position:relative;padding:calc(78*var(--su)) calc(64*var(--su));isolation:isolate}
+.section{position:relative;padding:calc(78*var(--su)) calc(64*var(--su));isolation:isolate;
+  content-visibility:auto;contain-intrinsic-size:auto 820px}
 .section-inner{width:100%;max-width:calc(1280*var(--su));margin:0 auto}
 section[id]{scroll-margin-top:calc(24*var(--su))}
 

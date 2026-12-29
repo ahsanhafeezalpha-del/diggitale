@@ -1,5 +1,3 @@
-"use client";
-
 import Reveal from "./Reveal";
 import { categories, totalProjects } from "@/lib/portfolio";
 import type { CSSProperties } from "react";

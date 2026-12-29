@@ -8,6 +8,8 @@ import SiteFooter from "@/components/SiteFooter";
 import BreadcrumbData from "@/components/BreadcrumbData";
 import { categories, totalProjects } from "@/lib/portfolio";
 
+export const dynamic = "force-static";
+
 export const metadata: Metadata = {
   title: "Projects",
   description:
