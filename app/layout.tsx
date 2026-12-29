@@ -68,7 +68,8 @@ export const viewport: Viewport = {
 
 const VIDEO_SCRIPT = `(function(){var v=document.querySelector(".bg[data-src]");if(!v)return;
   var q=matchMedia("(prefers-reduced-motion: reduce)"),c=navigator.connection;
-  if(q.matches||c&&(c.saveData||c.effectiveType==="2g"||c.effectiveType==="slow-2g"))return;
+  if(q.matches||matchMedia("(max-width: 899px)").matches||
+    c&&(c.saveData||c.effectiveType==="2g"||c.effectiveType==="slow-2g"))return;
   function sync(){if(q.matches||document.hidden){v.pause();if(q.matches)v.currentTime=0}
     else if(v.hasAttribute("src"))void v.play().catch(function(){})}
   function attach(){if(!v.hasAttribute("src")){v.src=v.dataset.src;v.load()}sync()}
@@ -85,12 +86,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link
           rel="preload"
-          href="/hero-poster.webp"
-          as="image"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
           href="/fonts/inter-latin.woff2"
           as="font"
           type="font/woff2"
@@ -99,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <script dangerouslySetInnerHTML={{ __html: VIDEO_SCRIPT }} />
+        <script id="hero-video-loader" dangerouslySetInnerHTML={{ __html: VIDEO_SCRIPT }} />
       </body>
     </html>
   );

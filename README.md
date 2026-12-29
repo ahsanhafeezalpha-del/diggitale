@@ -28,7 +28,7 @@ All four pages share the same sticky `PageNav` (`Home | Services | Projects | Co
 
 ```
 app/
-  layout.tsx            metadata, viewport, Google Fonts, pre-paint entrance class
+  layout.tsx            metadata, viewport, critical resource preloads
   icon.svg              browser tab favicon (Next auto-detects this file)
   opengraph-image.tsx   generated 1200x630 social preview card
   robots.ts             /robots.txt
@@ -41,7 +41,7 @@ app/
 components/
   Hero.tsx              hero comp with agency copy
   SiteHeader.tsx        brand, burger, nav pill and CTA (client)
-  HeroVideo.tsx         background plate with reduced-motion sync (client)
+  HeroVideo.tsx         server-rendered background video/poster
   PageNav.tsx           shared sticky top navigation for every page
   PageHero.tsx          shared intro hero for subpages
   TrustBar.tsx          project name strip
@@ -56,7 +56,7 @@ components/
   FinalCta.tsx          contact panel
   SiteFooter.tsx        services, work and contact details
   Icons.tsx             inline SVG set
-  Reveal.tsx            IntersectionObserver scroll reveals (client)
+  Reveal.tsx            CSS-native scroll reveals
   StructuredData.tsx    home page JSON-LD graph
   BreadcrumbData.tsx    subpage breadcrumb JSON-LD
 lib/
@@ -118,15 +118,15 @@ structured data until real, approved client quotes are added.
 
 ## Performance, SSR & caching
 
-- All four routes and the SEO routes are server-rendered to static HTML at build time
-  (`export const dynamic = "force-static"`), so requests are served straight from cache with no
-  server-side render work per visitor.
-- Only interactive islands ship client JavaScript (`SiteHeader`, `HeroVideo`, `Reveal`, `Work`,
-  `ContactPanel`). `Results` and the rest of the page are Server Components; home First
-  Load JS is ~106 kB.
-- `app/globals.css` is inlined into `<head>` by `app/layout.tsx` (read at build time), so the
-  initial render has **no render-blocking stylesheet request** or critical-request chain; the
-  whole first view arrives in the HTML document (~23 kB brotli).
+- The homepage is generated as standalone HTML during `npm run build`. The build script renders
+  the production page, removes Next.js bootstrap/flight scripts, and writes `public/home.html`;
+  production rewrites `/` to that file. Its links use normal full-page navigation, and no Next.js
+  JavaScript chunks are downloaded for the homepage. JSON-LD and the small desktop-video loader
+  are retained.
+- Other routes remain static Next.js pages. `SiteHeader`, `Work` and `ContactPanel` are the
+  interactive client components; `HeroVideo` and `Reveal` are server-rendered.
+- `app/globals.css` is emitted as a Next.js stylesheet asset. The self-hosted font and hero poster
+  are preloaded, with the poster prioritized for first paint.
 - `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
   assets, and `public, max-age=60, s-maxage=3600, stale-while-revalidate=86400` for HTML pages
   (instant repeat visits + CDN caching with background refresh). Also enables gzip/brotli
@@ -135,15 +135,13 @@ structured data until real, approved client quotes are added.
   negotiates WebP/AVIF and optimal quality without a Next image server. All below-fold images use
   `loading="lazy"` and `decoding="async"`.
 - LCP optimisations: self-hosted variable Inter (`public/fonts/inter-latin.woff2`, 48 kB) with
-  `@font-face` in `app/globals.css` — no render-blocking Google Fonts stylesheet; `public/hero-poster.webp`
-  (18 kB vs the original 968 kB PNG) preloaded at `fetchPriority="high"`; the exact original WAAPI
-  entrance timeline is inlined in `app/layout.tsx` so the hero never waits for React hydration;
-  the 4.7 MB hero video loads only on desktop or after load + 1.2 s on mobile, and is skipped
-  entirely for Save-Data / slow-2g / reduced-motion users.
+  `@font-face` in `app/globals.css`; `public/hero-poster.webp` (18 kB vs the original 968 kB PNG)
+  is preloaded at `fetchPriority="high"`. The 4.7 MB background video is poster-only on mobile
+  and delayed on desktop; Save-Data, slow-2g and reduced-motion users keep the poster.
 - No unused `preconnect` hints: the hero poster and font are same-origin preloads, and external
   media loads after LCP.
 - `app/globals.css` uses `content-visibility: auto` with `contain-intrinsic-size` on scrolling
-  sections so offscreen sections skip layout/paint work on first load.
+  sections and CSS view timelines for scroll reveals, without a client observer.
 
 Run only one Next process at a time: `npm run dev` for development, or `npm run build && npm start`
 for production caching. Running both against the same `.next` directory corrupts its chunks.

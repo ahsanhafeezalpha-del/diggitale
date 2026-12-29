@@ -16,6 +16,12 @@ export const dynamic = "force-static";
 export default function HomePage() {
   return (
     <>
+      <link
+        rel="preload"
+        href="/hero-poster.webp"
+        as="image"
+        fetchPriority="high"
+      />
       <StructuredData />
       <a className="skip-link" href="#main">Skip to content</a>
       <PageNav current="home" />

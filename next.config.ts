@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  async rewrites() {
+    if (process.env.NODE_ENV !== "production") return [];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/home.html",
+          missing: [{ type: "header", key: "x-static-home-generator" }],
+        },
+      ],
+    };
+  },
   async headers() {
     return [
       {
