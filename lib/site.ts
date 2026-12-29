@@ -7,6 +7,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://digggitale
 );
 
 export const SITE_NAME = "diggitale";
+export const SITE_ALTERNATE_NAMES = ["digggitale", "digggitale.com"];
 export const SITE_EMAIL = "Info@digggitale.com";
 export const SITE_TITLE = "diggitale — Web & App Development, UI/UX, SEO & Ads Agency";
 export const SITE_DESCRIPTION =
