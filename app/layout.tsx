@@ -120,13 +120,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link
-          rel="preload"
-          href="/hero-poster.webp"
-          as="image"
-          type="image/webp"
-          fetchPriority="high"
-        />
         <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <script dangerouslySetInnerHTML={{ __html: PRE_SCRIPT }} />

@@ -42,7 +42,6 @@ components/
   Hero.tsx              hero comp with agency copy
   SiteHeader.tsx        brand, burger, nav pill and CTA (client)
   HeroVideo.tsx         background plate with reduced-motion sync (client)
-  Entrance.tsx          WAAPI entrance timeline (client)
   PageNav.tsx           shared sticky top navigation for every page
   PageHero.tsx          shared intro hero for subpages
   TrustBar.tsx          project name strip

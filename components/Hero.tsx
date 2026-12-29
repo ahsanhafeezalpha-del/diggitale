@@ -78,7 +78,13 @@ export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
             <a className="meet l b r" style={{ "--x": 59, "--y": 66 } as CSSProperties} href="#final">
               <span className="thumb">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img alt="" style={{ objectPosition: "60% 50%" }} src={POSTER} />
+                <img
+                  alt=""
+                  style={{ objectPosition: "60% 50%" }}
+                  src={POSTER}
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </span>
               <b>Let&apos;s talk</b>
               <span className="knob"><ChevronIcon /></span>
