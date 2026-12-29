@@ -5,12 +5,14 @@ const columns = [
   {
     title: "Services",
     links: [
-      { label: "Web development", href: "/services#web-development" },
-      { label: "Mobile apps", href: "/services#mobile-app-development" },
-      { label: "UI/UX design", href: "/services#ui-ux-design" },
-      { label: "SEO & social media", href: "/services#seo-social-media" },
-      { label: "Meta & Google Ads", href: "/services#meta-google-ads" },
-      { label: "Voice Agents & AI", href: "/services#voice-ai-automation" },
+      { label: "Web development", href: "/services/web-development" },
+      { label: "Mobile apps", href: "/services/mobile-app-development" },
+      { label: "UI/UX design", href: "/services/ui-ux-design" },
+      { label: "SEO", href: "/services/seo" },
+      { label: "Social media", href: "/services/social-media" },
+      { label: "Meta & Google Ads", href: "/services/meta-google-ads" },
+      { label: "Voice Agents", href: "/services/voice-agents" },
+      { label: "AI Automation", href: "/services/ai-automation" },
     ],
   },
   {

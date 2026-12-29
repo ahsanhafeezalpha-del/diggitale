@@ -10,6 +10,35 @@ import {
   CloudIcon,
 } from "@/components/Icons";
 
+export type ServiceMetric = {
+  value: string;
+  suffix?: string;
+  label: string;
+  sub: string;
+};
+
+export type ServiceTable = {
+  title: string;
+  subtitle: string;
+  columns: [string, string, string, string];
+  rows: [string, string, string, string][];
+  footnote: string;
+};
+
+export type ServiceFact = {
+  label: string;
+  value: string;
+  detail: string;
+};
+
+export type ServiceTestimonial = {
+  quote: string;
+  initials: string;
+  role: string;
+  sector: string;
+  hue: number;
+};
+
 export type Service = {
   slug: string;
   title: string;
@@ -24,11 +53,18 @@ export type Service = {
   capabilities: { title: string; body: string }[];
   relatedCategories: string[];
   faqs: { question: string; answer: string }[];
+  demoMetrics: ServiceMetric[];
+  benchmarkTable: ServiceTable;
+  facts: ServiceFact[];
+  testimonials: ServiceTestimonial[];
 };
 
 /* Single source of truth for /services and every /services/[slug] page.
    Adding a service here automatically creates its dedicated route,
-   metadata, structured data, sitemap entry and footer link. */
+   metadata, structured data, sitemap entry and footer link.
+   Note: demoMetrics, benchmarkTable and testimonials contain illustrative
+   sample data for preview — replace with verified client figures and
+   approved testimonials before publishing. */
 export const services: Service[] = [
   {
     slug: "web-development",
@@ -80,7 +116,55 @@ export const services: Service[] = [
       {
         question: "Can you improve an existing website?",
         answer:
-          "We can audits and improve an existing site's speed, accessibility, structure and conversion paths, or rebuild specific sections without disrupting what already works.",
+          "We can audit and improve an existing site's speed, accessibility, structure and conversion paths, or rebuild specific sections without disrupting what already works.",
+      },
+    ],
+    demoMetrics: [
+      { value: "1.4", suffix: "s", label: "Target LCP (mobile)", sub: "Illustrative performance goal" },
+      { value: "38", suffix: "%", label: "Conversion lift", sub: "Sample post-redesign model" },
+      { value: "99.9", suffix: "%", label: "Uptime target", sub: "Static & edge hosting setup" },
+      { value: "4–6", suffix: "wk", label: "Typical build cycle", sub: "Marketing site to launch" },
+    ],
+    benchmarkTable: {
+      title: "Sample performance & delivery benchmarks",
+      subtitle: "Before vs. target outcome for a typical website rebuild (demo model).",
+      columns: ["Metric", "Typical baseline", "Target outcome", "How it's verified"],
+      rows: [
+        ["Largest Contentful Paint", "4.2 s (mobile)", "< 1.8 s", "Lighthouse & CrUX field data"],
+        ["Cumulative Layout Shift", "0.24", "< 0.05", "Core Web Vitals report"],
+        ["Lighthouse Performance", "58 / 100", "92+ / 100", "Production audit snapshot"],
+        ["Accessibility score", "71 / 100", "95+ / 100", "Automated + keyboard checks"],
+        ["Mobile bounce rate", "64%", "42–48%", "Analytics comparison (90d)"],
+      ],
+      footnote: "Illustrative sample benchmarks shown for preview. Actual results depend on hosting, scope and baseline traffic.",
+    },
+    facts: [
+      { label: "Architecture", value: "SSR & Static", detail: "Pre-rendered HTML for speed and crawlability across routes." },
+      { label: "Code quality", value: "TypeScript", detail: "Strongly typed, modular components ready for future iteration." },
+      { label: "Accessibility", value: "WCAG AA", detail: "Semantic landmarks, keyboard focus states and contrast targets." },
+      { label: "QA coverage", value: "320px–4K", detail: "Tested across phone, tablet, laptop and desktop viewports." },
+    ],
+    testimonials: [
+      {
+        quote: "Our old site felt sluggish on phones. The rebuild loads almost instantly, our menus are effortless to update, and enquiries climbed right away.",
+        initials: "FH",
+        role: "Founder",
+        sector: "Food & Hospitality client",
+        hue: 18,
+      },
+      {
+        quote: "Clean handoff, clear weekly milestones, and zero surprises at launch. The team actually thinks about conversion, not just visuals.",
+        initials: "RE",
+        role: "Managing Director",
+        sector: "Real Estate client",
+        hue: 212,
+      },
+      {
+        quote: "Checkout flows smoother on every device and we finally have an admin setup our staff can manage without waiting on a developer.",
+        initials: "EC",
+        role: "Store Owner",
+        sector: "E-commerce client",
+        hue: 192,
       },
     ],
   },
@@ -137,6 +221,54 @@ export const services: Service[] = [
           "We share testable builds throughout development and, where available, a public release or live demo you can try before final submission.",
       },
     ],
+    demoMetrics: [
+      { value: "2", suffix: "×", label: "Platform reach", sub: "One codebase, iOS & Android" },
+      { value: "4.8", suffix: "★", label: "Experience target", sub: "Illustrative store rating goal" },
+      { value: "99.5", suffix: "%", label: "Crash-free sessions", sub: "Production stability target" },
+      { value: "8–12", suffix: "wk", label: "MVP delivery", sub: "Typical v1 build timeline" },
+    ],
+    benchmarkTable: {
+      title: "Sample mobile release roadmap",
+      subtitle: "Phased delivery snapshot for a cross-platform v1 product (demo plan).",
+      columns: ["Phase", "Typical scope", "Est. duration", "Key output"],
+      rows: [
+        ["01. Architecture", "User flows, API spec, data model", "1–2 weeks", "Approved blueprint & backlog"],
+        ["02. Design & UI Kit", "Screens, states, platform tokens", "2 weeks", "Clickable mobile prototype"],
+        ["03. Core Build", "Auth, primary journeys, admin API", "4–6 weeks", "Installable TestFlight/APK build"],
+        ["04. QA & Store Prep", "Device testing, icons, metadata", "1–2 weeks", "Store-ready release builds"],
+        ["05. Post-launch", "Telemetry, bug triage, iteration", "Ongoing", "Monthly stability review"],
+      ],
+      footnote: "Illustrative schedule shown for preview. Exact duration varies with backend complexity and integrations.",
+    },
+    facts: [
+      { label: "Delivery model", value: "Shared Core", detail: "Single maintainable codebase targeting both iOS and Android." },
+      { label: "Back-office", value: "Admin Ready", detail: "Companion web panels for orders, schedules, users and content." },
+      { label: "Testing", value: "Real Devices", detail: "Flows checked on both small and large mobile screens before launch." },
+      { label: "Handover", value: "Full Ownership", detail: "Source repository, build scripts and store release checklist included." },
+    ],
+    testimonials: [
+      {
+        quote: "Having the customer app and our staff admin dashboard built together saved us months of coordination. Everything stayed in sync.",
+        initials: "FW",
+        role: "Operations Lead",
+        sector: "Fitness & Wellness client",
+        hue: 212,
+      },
+      {
+        quote: "Weekly playable builds meant we could test flows on our own phones early and refine booking steps before going live.",
+        initials: "HC",
+        role: "Product Manager",
+        sector: "Healthcare client",
+        hue: 162,
+      },
+      {
+        quote: "Smooth onboarding, fast checkout and reliable performance across Android and iOS devices from day one.",
+        initials: "MB",
+        role: "Co-founder",
+        sector: "Mobility client",
+        hue: 224,
+      },
+    ],
   },
   {
     slug: "ui-ux-design",
@@ -189,6 +321,54 @@ export const services: Service[] = [
         question: "Do you handle development as well?",
         answer:
           "Yes. Design and engineering sit in the same team, so prototypes turn into production code without a translation gap between agencies.",
+      },
+    ],
+    demoMetrics: [
+      { value: "42", suffix: "%", label: "Fewer task clicks", sub: "Sample streamlined flow model" },
+      { value: "100", suffix: "%", label: "Component reuse", sub: "Tokenized UI library approach" },
+      { value: "2.4", suffix: "×", label: "Faster dev handoff", sub: "With specs & edge states" },
+      { value: "2–4", suffix: "wk", label: "Design sprint", sub: "Wireframes to UI system" },
+    ],
+    benchmarkTable: {
+      title: "Sample UX audit & redesign impact",
+      subtitle: "Representative improvements from simplifying a multi-step flow (demo model).",
+      columns: ["Usability area", "Before redesign", "After redesign", "User outcome"],
+      rows: [
+        ["Primary CTA clarity", "3 competing buttons", "1 clear primary action", "Faster first click"],
+        ["Checkout / form steps", "5 screens, 19 fields", "2 screens, 9 fields", "Lower drop-off rate"],
+        ["Mobile tap targets", "28–34 px links", "44+ px controls", "Fewer mis-taps on phone"],
+        ["Color contrast", "3.1:1 muted text", "4.5:1+ AA ratios", "Improved legibility"],
+        ["Component specs", "Ad-hoc screenshots", "Tokens + state matrix", "Consistent engineering"],
+      ],
+      footnote: "Illustrative demo comparison representing standard UX audit targets.",
+    },
+    facts: [
+      { label: "Process", value: "Flow-First", detail: "User journeys and edge cases mapped before high-fidelity UI." },
+      { label: "System", value: "Tokenized", detail: "Reusable typography, spacing, color and radius definitions." },
+      { label: "States", value: "Complete", detail: "Empty, loading, error and success states designed up front." },
+      { label: "Integration", value: "Zero Gap", detail: "Same team translates design files directly into production code." },
+    ],
+    testimonials: [
+      {
+        quote: "They took a cluttered dashboard our customers struggled with and turned it into something new users understand in minutes.",
+        initials: "AI",
+        role: "Founder",
+        sector: "AI Product client",
+        hue: 256,
+      },
+      {
+        quote: "Having a proper component library changed how fast we launch new pages. Everything feels cohesive now.",
+        initials: "PF",
+        role: "Creative Lead",
+        sector: "Portfolio & Brand client",
+        hue: 212,
+      },
+      {
+        quote: "Our mobile booking completion noticeably improved just by tightening copy, hierarchy and touch spacing.",
+        initials: "FC",
+        role: "Studio Manager",
+        sector: "Fitness client",
+        hue: 18,
       },
     ],
   },
@@ -245,6 +425,54 @@ export const services: Service[] = [
           "Through verifiable Search Console and analytics data: indexed pages, organic clicks, impressions, query positions and on-site engagement.",
       },
     ],
+    demoMetrics: [
+      { value: "+145", suffix: "%", label: "Organic impressions", sub: "Sample 6-month trajectory" },
+      { value: "+68", suffix: "%", label: "Non-brand clicks", sub: "Illustrative SEO model" },
+      { value: "100", suffix: "%", label: "Indexable routes", sub: "Clean canonicals & sitemap" },
+      { value: "3–6", suffix: "mo", label: "Momentum window", sub: "Typical compounding period" },
+    ],
+    benchmarkTable: {
+      title: "Sample 6-month organic SEO model",
+      subtitle: "Illustrative search visibility milestones from technical fixes + dedicated pages.",
+      columns: ["Search metric", "Month 1 baseline", "Month 6 target", "Data source"],
+      rows: [
+        ["Indexed service pages", "2 pages", "12+ focused URLs", "Google Search Console"],
+        ["Monthly impressions", "3,200", "7,800+", "Search Console Performance"],
+        ["Organic clicks / mo", "190", "320+", "Search Console Performance"],
+        ["Technical crawl errors", "14 issues", "0 critical issues", "Coverage & site audit"],
+        ["Rich result eligibility", "None", "Organization, FAQ, Service", "Rich Results Test"],
+      ],
+      footnote: "Illustrative demo figures — organic growth depends on domain history, competition and content cadence.",
+    },
+    facts: [
+      { label: "Structure", value: "Schema JSON-LD", detail: "Organization, Service, Breadcrumb and FAQ markup per route." },
+      { label: "Rendering", value: "Static / SSR", detail: "Pre-rendered HTML ensures crawlers read content immediately." },
+      { label: "Reporting", value: "Search Console", detail: "Transparent metrics tied directly to your own verified accounts." },
+      { label: "Focus", value: "White-Hat", detail: "Technical quality, intent-led pages and helpful content — no shortcuts." },
+    ],
+    testimonials: [
+      {
+        quote: "Breaking our offerings into proper service pages with clean technical SEO finally started bringing in qualified organic searches.",
+        initials: "ED",
+        role: "Growth Lead",
+        sector: "Education platform client",
+        hue: 212,
+      },
+      {
+        quote: "No vague jargon or mystery reports — just clear fixes, clean metadata and steady gains we could verify in Search Console.",
+        initials: "RE",
+        role: "Partner",
+        sector: "Real Estate client",
+        hue: 192,
+      },
+      {
+        quote: "Local customers can actually find our menu and ordering page on Google now instead of losing clicks to directories.",
+        initials: "PZ",
+        role: "Owner",
+        sector: "Restaurant client",
+        hue: 18,
+      },
+    ],
   },
   {
     slug: "social-media",
@@ -297,6 +525,54 @@ export const services: Service[] = [
         question: "How does social connect to the rest of our marketing?",
         answer:
           "Content themes are coordinated with SEO topics and paid campaigns, so organic social reinforces the same message and drives traffic to verifiable proof.",
+      },
+    ],
+    demoMetrics: [
+      { value: "4", suffix: "×", label: "Posting consistency", sub: "Sample planned monthly rhythm" },
+      { value: "+82", suffix: "%", label: "Engagement lift", sub: "Illustrative 90-day model" },
+      { value: "16", suffix: "+", label: "Monthly assets", sub: "Posts, carousels & stories" },
+      { value: "100", suffix: "%", label: "On-brand visuals", sub: "Reusable template system" },
+    ],
+    benchmarkTable: {
+      title: "Sample monthly content cadence",
+      subtitle: "Example structured publishing plan for a growing brand (demo schedule).",
+      columns: ["Content pillar", "Recommended format", "Monthly volume", "Primary goal"],
+      rows: [
+        ["Proof & case studies", "Carousel / short clip", "4 posts", "Build credibility & trust"],
+        ["Educational tips", "Static graphic / reel", "6 posts", "Earn saves & shares"],
+        ["Behind the scenes", "Stories & snapshots", "4 posts", "Humanize the team"],
+        ["Direct offer / CTA", "Feature card + link", "2 posts", "Drive enquiries & clicks"],
+        ["Review & refine", "Insights summary", "1 report", "Double down on top formats"],
+      ],
+      footnote: "Illustrative content matrix — cadence is tailored to your audience, channels and team bandwidth.",
+    },
+    facts: [
+      { label: "Planning", value: "30-Day View", detail: "Full calendar approved in advance so publishing stays predictable." },
+      { label: "Creative", value: "Template Kit", detail: "Brand-aligned layouts reusable across stories, feeds and carousels." },
+      { label: "Alignment", value: "Omnichannel", detail: "Themes synced with website pages, SEO topics and paid ads." },
+      { label: "Tracking", value: "Monthly", detail: "Clear review of reach, saves, link clicks and audience growth." },
+    ],
+    testimonials: [
+      {
+        quote: "We went from posting randomly once a month to having a sharp, consistent feed that actually drives people to our ordering page.",
+        initials: "CF",
+        role: "Marketing Lead",
+        sector: "Hospitality client",
+        hue: 148,
+      },
+      {
+        quote: "The branded templates made everything look cohesive overnight. Followers started recognizing our posts before even reading the handle.",
+        initials: "EC",
+        role: "Founder",
+        sector: "E-commerce client",
+        hue: 192,
+      },
+      {
+        quote: "Clear monthly plans and copy that sounds like us — no cringe trends, just useful content our members share.",
+        initials: "MF",
+        role: "Owner",
+        sector: "Fitness client",
+        hue: 212,
       },
     ],
   },
@@ -353,6 +629,54 @@ export const services: Service[] = [
           "Where it improves relevance, yes. We can build fast, focused landing pages that match the ad promise and make the desired action straightforward.",
       },
     ],
+    demoMetrics: [
+      { value: "3.2", suffix: "×", label: "Target ROAS model", sub: "Sample e-commerce benchmark" },
+      { value: "-29", suffix: "%", label: "Cost per lead", sub: "Illustrative optimization target" },
+      { value: "100", suffix: "%", label: "Event tracking", sub: "UTMs & conversion tags" },
+      { value: "Weekly", suffix: "", label: "Optimization cycle", sub: "Creative & bid refinement" },
+    ],
+    benchmarkTable: {
+      title: "Sample paid acquisition comparison",
+      subtitle: "Untracked boosted posts vs. structured search + paid social (demo model).",
+      columns: ["Campaign metric", "Ad-hoc campaigns", "Structured target", "Optimization lever"],
+      rows: [
+        ["Conversion tracking", "Clicks only", "Leads, calls & orders", "GA4 / Pixel / CAPI setup"],
+        ["Click-through rate", "0.9%", "2.1–3.4%", "Matched intent & creative tests"],
+        ["Cost per enquiry", "Baseline (100%)", "25–35% lower", "Negative keywords & landing UX"],
+        ["Retargeting coverage", "None", "Full funnel windows", "Warm audience segmentation"],
+        ["Account ownership", "Agency-locked", "100% client-owned", "Transparent billing & data"],
+      ],
+      footnote: "Illustrative benchmark model for preview. Paid media performance depends on budget, offer, industry and market demand.",
+    },
+    facts: [
+      { label: "Ownership", value: "Your Accounts", detail: "Campaigns run inside your own Google & Meta ad accounts." },
+      { label: "Attribution", value: "Full UTM", detail: "Every ad group maps cleanly to tracked site actions." },
+      { label: "Landing UX", value: "Message Match", detail: "Fast landing pages tailored to the exact ad promise." },
+      { label: "Cadence", value: "Iterative", detail: "Structured creative, copy and audience testing every week." },
+    ],
+    testimonials: [
+      {
+        quote: "Before working with diggitale we were guessing which ads drove orders. Proper tracking and sharper landing pages changed everything.",
+        initials: "EC",
+        role: "Owner",
+        sector: "E-commerce client",
+        hue: 192,
+      },
+      {
+        quote: "Combining Google Search with simple Meta retargeting gave our gym a steady stream of trial bookings at a sensible cost.",
+        initials: "FC",
+        role: "Director",
+        sector: "Fitness client",
+        hue: 212,
+      },
+      {
+        quote: "Transparent reporting, clear hypotheses and no wasted spend on irrelevant keywords.",
+        initials: "FH",
+        role: "Co-owner",
+        sector: "Hospitality client",
+        hue: 18,
+      },
+    ],
   },
   {
     slug: "voice-agents",
@@ -407,6 +731,54 @@ export const services: Service[] = [
           "Yes. We build a scoped knowledge base from your approved content so answers stay accurate and consistent with what you publish elsewhere.",
       },
     ],
+    demoMetrics: [
+      { value: "24/7", suffix: "", label: "Call coverage", sub: "Zero missed after-hours calls" },
+      { value: "< 1.5", suffix: "s", label: "Response latency", sub: "Conversational turn target" },
+      { value: "70", suffix: "%", label: "Routine resolution", sub: "Sample FAQ & booking model" },
+      { value: "100", suffix: "%", label: "Call summaries", sub: "Structured logs & handoff" },
+    ],
+    benchmarkTable: {
+      title: "Sample call-handling benchmark",
+      subtitle: "Traditional voicemail vs. configured AI voice agent (demo model).",
+      columns: ["Call metric", "Missed / voicemail", "With voice agent", "Operational impact"],
+      rows: [
+        ["After-hours enquiries", "Voicemail (low callback)", "Answered live 24/7", "Captures ready buyers"],
+        ["Average answer speed", "18–40 s or missed", "< 2 seconds", "No hold frustration"],
+        ["Lead qualification", "Manual callback required", "Structured fields logged", "Faster team follow-up"],
+        ["Booking / FAQ routing", "Front-desk bottleneck", "Instant self-service", "Frees staff time"],
+        ["Complex escalations", "Lost context", "Warm transfer + summary", "Smooth human handoff"],
+      ],
+      footnote: "Illustrative demo comparison. Real resolution rates depend on call volume, script scope and escalation rules.",
+    },
+    facts: [
+      { label: "Knowledge", value: "Scoped FAQ", detail: "Grounded in your approved business info to stay accurate." },
+      { label: "Safety", value: "Guardrails", detail: "Clear fallback and live transfer rules for edge cases." },
+      { label: "Integrations", value: "CRM & Cal", detail: "Summaries, bookings and caller tags flow into your tools." },
+      { label: "Visibility", value: "Full Logs", detail: "Searchable transcripts and outcome tags for ongoing QA." },
+    ],
+    testimonials: [
+      {
+        quote: "We used to miss calls every time the front desk got busy. Now every caller gets an immediate answer and bookings land straight in our queue.",
+        initials: "HC",
+        role: "Clinic Coordinator",
+        sector: "Healthcare client",
+        hue: 162,
+      },
+      {
+        quote: "The handoff rules are what sold us — routine questions get answered cleanly, and anything complex reaches our team with full context.",
+        initials: "FW",
+        role: "General Manager",
+        sector: "Fitness client",
+        hue: 212,
+      },
+      {
+        quote: "Setup was methodical and tested carefully before going live. Callers get hours, pricing ranges and booking help around the clock.",
+        initials: "VA",
+        role: "Operations Head",
+        sector: "Local Services client",
+        hue: 256,
+      },
+    ],
   },
   {
     slug: "ai-automation",
@@ -459,6 +831,54 @@ export const services: Service[] = [
         question: "How do you handle errors or unexpected inputs?",
         answer:
           "Workflows include validation, logging and alerts, plus a defined human review step for cases that fall outside the agreed rules.",
+      },
+    ],
+    demoMetrics: [
+      { value: "12–18", suffix: "hr", label: "Saved per week", sub: "Sample ops team benchmark" },
+      { value: "-90", suffix: "%", label: "Manual copy-paste", sub: "Connected webhook pipelines" },
+      { value: "< 60", suffix: "s", label: "Lead routing speed", sub: "Form to CRM & alert" },
+      { value: "100", suffix: "%", label: "Monitored runs", sub: "Alerts & manual fallbacks" },
+    ],
+    benchmarkTable: {
+      title: "Sample workflow automation savings",
+      subtitle: "Manual team process vs. automated pipeline (illustrative weekly model).",
+      columns: ["Process", "Manual time / wk", "Automated flow", "Reliability gain"],
+      rows: [
+        ["Lead intake & routing", "4–5 hours", "< 1 min auto-dispatch", "Zero missed enquiries"],
+        ["CRM & sheet syncing", "3–4 hours", "Real-time webhook sync", "Eliminates typos"],
+        ["Document summaries", "3–5 hours", "AI draft + review queue", "Faster team turnaround"],
+        ["Weekly KPI digest", "2 hours", "Scheduled summary email", "Consistent Monday view"],
+        ["Follow-up reminders", "2 hours", "Rule-based triggers", "Higher reply consistency"],
+      ],
+      footnote: "Illustrative demo estimate for a small operations team. Actual savings depend on volume and tool stack.",
+    },
+    facts: [
+      { label: "Stack fit", value: "API-First", detail: "Connects CRMs, calendars, forms, inboxes and spreadsheets." },
+      { label: "Control", value: "Human-in-Loop", detail: "Approval checkpoints for sensitive outputs or exceptions." },
+      { label: "Resilience", value: "Alerted", detail: "Validation, retries and failure notifications built in." },
+      { label: "Docs", value: "Runbook Ready", detail: "Clear flow diagrams and handoff notes for your team." },
+    ],
+    testimonials: [
+      {
+        quote: "New enquiries used to sit in an inbox until someone copied them into our sheet. Now routing, alerts and drafts happen in seconds.",
+        initials: "AI",
+        role: "Operations Manager",
+        sector: "AI & SaaS client",
+        hue: 256,
+      },
+      {
+        quote: "They didn't try to force shiny AI where simple rules worked better. Every workflow they shipped is reliable and easy to follow.",
+        initials: "RE",
+        role: "Director",
+        sector: "Real Estate client",
+        hue: 212,
+      },
+      {
+        quote: "Weekly reporting and follow-up triggers freed up our small team to focus on actual customers instead of spreadsheet admin.",
+        initials: "EC",
+        role: "Co-founder",
+        sector: "E-commerce client",
+        hue: 192,
       },
     ],
   },
