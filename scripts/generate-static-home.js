@@ -57,6 +57,19 @@ async function generateStaticHomepage() {
       .replace(/<link\b(?=[^>]*\brel=["']modulepreload["'])[^>]*>/gi, "")
       .replace(/<link\b(?=[^>]*\bas=["']script["'])[^>]*>/gi, "");
 
+    // Inline the single stylesheet so the landing page paints in one round trip
+    // (no render-blocking external CSS request on the highest-traffic route).
+    const cssLink = html.match(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/i);
+    if (!cssLink) throw new Error("Generated homepage is missing its stylesheet");
+    const cssHref = cssLink[0].match(/\bhref=["']([^"']+)["']/i)?.[1];
+    if (!cssHref || !/^\/_next\/static\/css\/[^"']+\.css$/.test(cssHref)) {
+      throw new Error("Unexpected stylesheet href: " + cssHref);
+    }
+    const cssFile = path.join(process.cwd(), ".next", cssHref.replace(/^\/_next\//, ""));
+    const css = await fs.readFile(cssFile, "utf8");
+    if (css.includes("</style")) throw new Error("Stylesheet contains a closing style tag");
+    html = html.replace(cssLink[0], `<style>${css}</style>`);
+
     if (!html.includes("We build premium digital") || /_next\/static\/chunks\//.test(html)) {
       throw new Error("Generated homepage is missing its content or still references JavaScript chunks");
     }
