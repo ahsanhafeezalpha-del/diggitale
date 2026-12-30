@@ -772,7 +772,7 @@ export const services: Service[] = [
         hue: 212,
       },
       {
-        quote: "Setup was methodical and tested carefully before going live. Callers get hours, pricing ranges and booking help around the clock.",
+        quote: "Setup was methodical and tested carefully before going live. Callers get opening hours, service details and booking help around the clock.",
         initials: "VA",
         role: "Operations Head",
         sector: "Local Services client",

@@ -3,9 +3,7 @@ import { CheckIcon, ArrowIcon, ShieldIcon, CodeIcon, PulseIcon, GridIcon } from 
 import { categories, totalProjects } from "@/lib/portfolio";
 
 const allProjects = categories.flatMap((category) => category.projects);
-const liveLinks = allProjects.filter(
-  (project) => project.href && !project.href.startsWith("https://example.com")
-).length;
+const liveLinks = allProjects.filter((project) => project.href).length;
 const previews = allProjects.filter((project) => project.video).length;
 
 const standards = [

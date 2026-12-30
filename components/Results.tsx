@@ -75,7 +75,7 @@ export default function Results() {
               </div>
 
               <div className="chart-legend" aria-hidden="true">
-                <span><i style={{ background: "#4A78B0" }} /> Organic reach</span>
+                <span><i style={{ background: "#356094" }} /> Organic reach</span>
                 <span><i style={{ background: "#0F1B31" }} /> Conversions</span>
               </div>
 
@@ -95,7 +95,7 @@ export default function Results() {
                   <text key={month} x={60 + index * 108} y="248" textAnchor="middle" fill="#64718B" fontSize="11">{month}</text>
                 ))}
                 {[
-                  { color: "#4A78B0", values: [12, 22, 37, 54, 72, 88] },
+                  { color: "#356094", values: [12, 22, 37, 54, 72, 88] },
                   { color: "#0F1B31", values: [6, 12, 21, 30, 41, 52] },
                 ].map((series) => (
                   <g key={series.color}>

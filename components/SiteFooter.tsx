@@ -1,5 +1,10 @@
 import { BrandMark } from "./Icons";
+import { allCaseStudies } from "@/lib/portfolio";
 import { SITE_EMAIL } from "@/lib/site";
+
+const featuredCaseStudies = ["pizza-hub", "mindora-fitness", "mobile-hub", "healthharbour"]
+  .map((slug) => allCaseStudies.find((study) => study.slug === slug))
+  .filter((study): study is (typeof allCaseStudies)[number] => Boolean(study));
 
 const columns = [
   {
@@ -19,10 +24,10 @@ const columns = [
     title: "Work",
     links: [
       { label: "All projects", href: "/projects" },
-      { label: "Food & Hospitality", href: "/projects" },
-      { label: "Fitness", href: "/projects" },
-      { label: "Real Estate", href: "/projects" },
-      { label: "E-commerce", href: "/projects" },
+      ...featuredCaseStudies.map((study) => ({
+        label: `${study.name} case study`,
+        href: `/projects/${study.slug}`,
+      })),
       { label: "Results & figures", href: "/#results" },
     ],
   },

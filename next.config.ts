@@ -37,7 +37,14 @@ const nextConfig: NextConfig = {
         source: "/:all*(svg|png|jpg|jpeg|webp|avif|ico|woff2)",
         headers: [{ key: "Cache-Control", value: IMMUTABLE_CACHE }],
       },
-      ...["/", "/services", "/projects", "/contact"].map((source) => ({
+      ...[
+        "/",
+        "/services",
+        "/services/:slug",
+        "/projects",
+        "/projects/:slug",
+        "/contact",
+      ].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: HTML_CACHE }],
       })),

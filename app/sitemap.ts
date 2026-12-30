@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { allCaseStudies } from "@/lib/portfolio";
 import { services } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
@@ -31,6 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...allCaseStudies.map((study) => ({
+      url: `${SITE_URL}/projects/${study.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/contact`,
       lastModified: now,

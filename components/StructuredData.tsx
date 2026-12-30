@@ -1,70 +1,15 @@
+import { categories, totalProjects } from "@/lib/portfolio";
+import { services as catalog } from "@/lib/services";
 import {
-  SITE_ALTERNATE_NAMES,
   SITE_DESCRIPTION,
   SITE_EMAIL,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
 
-const services = [
-  {
-    name: "Web development",
-    description:
-      "Fast, responsive websites and web apps built to load quickly, read clearly and turn visitors into customers.",
-  },
-  {
-    name: "Mobile app development",
-    description:
-      "Native-feeling iOS and Android experiences, from storefronts with carts and admin panels to full product apps.",
-  },
-  {
-    name: "UI/UX design",
-    description:
-      "Research, wireframes and design systems that make every screen work harder.",
-  },
-  {
-    name: "SEO & social media",
-    description:
-      "Search visibility and social content that bring the right people in and keep them coming back.",
-  },
-  {
-    name: "Meta & Google Ads",
-    description:
-      "Paid campaigns built to reach the right audience and generate measurable growth.",
-  },
-  {
-    name: "Voice agents & AI automation",
-    description:
-      "AI voice agents and smart workflows that handle conversations and remove repetitive manual tasks.",
-  },
-];
-
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      alternateName: SITE_ALTERNATE_NAMES,
-      url: SITE_URL,
-      email: SITE_EMAIL,
-      description: SITE_DESCRIPTION,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/icon.svg`,
-      },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      alternateName: SITE_ALTERNATE_NAMES,
-      description: SITE_DESCRIPTION,
-      inLanguage: "en",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#service`,
@@ -73,16 +18,17 @@ const schema = {
       email: SITE_EMAIL,
       description: SITE_DESCRIPTION,
       provider: { "@id": `${SITE_URL}/#organization` },
-      serviceType: services.map((service) => service.name),
+      serviceType: catalog.map((service) => service.title),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "diggitale digital services",
-        itemListElement: services.map((service) => ({
+        itemListElement: catalog.map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: service.name,
-            description: service.description,
+            name: service.title,
+            description: service.metaDescription,
+            url: `${SITE_URL}/services/${service.slug}`,
             provider: { "@id": `${SITE_URL}/#organization` },
           },
         })),
@@ -105,7 +51,7 @@ const schema = {
           name: "What kind of projects has diggitale built?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Our portfolio spans 15 projects across 14 industries, including restaurant sites, fitness platforms, real estate listings, e-commerce stores, an LMS (EduMarket), a video streaming platform (tunein), an AI chatbot (QuickGPT), a ride-booking platform, a healthcare app (HealthHarbour) and a desktop game.",
+            text: `Our portfolio spans ${totalProjects} projects across ${categories.length} industries, including restaurant sites, fitness platforms, real estate listings, e-commerce stores, an LMS (EduMarket), a video streaming platform (tunein), an AI chatbot (QuickGPT), a ride-booking platform, a healthcare app (HealthHarbour) and a desktop game.`,
           },
         },
         {
@@ -129,6 +75,8 @@ const schema = {
   ],
 };
 
+/* Home-page graph: ProfessionalService + FAQPage. The Organization and WebSite
+   nodes are rendered site-wide by OrganizationData in app/layout.tsx. */
 export default function StructuredData() {
   return (
     <script

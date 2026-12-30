@@ -7,7 +7,7 @@ import FinalCta from "@/components/FinalCta";
 import Testimonials from "@/components/Testimonials";
 import SiteFooter from "@/components/SiteFooter";
 import { ArrowIcon, CheckIcon, ChevronIcon } from "@/components/Icons";
-import { categories } from "@/lib/portfolio";
+import { categories, projectSlug } from "@/lib/portfolio";
 import { getService, services } from "@/lib/services";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -68,7 +68,11 @@ export default async function ServicePage({ params }: PageProps) {
   const relatedProjects = categories
     .filter((category) => service.relatedCategories.includes(category.id))
     .flatMap((category) =>
-      category.projects.map((project) => ({ ...project, categoryLabel: category.label }))
+      category.projects.map((project) => ({
+        ...project,
+        slug: projectSlug(project),
+        categoryLabel: category.label,
+      }))
     )
     .slice(0, 6);
 
@@ -235,10 +239,13 @@ export default async function ServicePage({ params }: PageProps) {
               </Reveal>
 
               <div className="work-grid">
-                {relatedProjects.map((project, index) => {
-                  const external = project.href?.startsWith("http");
-                  const cardBody = (
-                    <>
+                {relatedProjects.map((project, index) => (
+                  <Reveal key={project.slug} delay={(index % 3) * 60}>
+                    <a
+                      className="work-card"
+                      href={`/projects/${project.slug}`}
+                      aria-label={`Read the ${project.name} case study`}
+                    >
                       <div className="work-thumb" style={{ "--hue": project.hue } as CSSProperties}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -252,32 +259,13 @@ export default async function ServicePage({ params }: PageProps) {
                       <div className="work-meta">
                         <h4>{project.name}</h4>
                         <p>{project.description}</p>
-                        {(project.href || project.video) && (
-                          <span className="work-link">
-                            {project.linkLabel ?? "View site"} <ArrowIcon />
-                          </span>
-                        )}
+                        <span className="work-link">
+                          Read case study <ArrowIcon />
+                        </span>
                       </div>
-                    </>
-                  );
-
-                  return (
-                    <Reveal key={`${project.categoryLabel}-${project.name}`} delay={(index % 3) * 60}>
-                      {project.href ? (
-                        <a
-                          className="work-card"
-                          href={project.href}
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
-                        >
-                          {cardBody}
-                        </a>
-                      ) : (
-                        <div className="work-card">{cardBody}</div>
-                      )}
-                    </Reveal>
-                  );
-                })}
+                    </a>
+                  </Reveal>
+                ))}
               </div>
 
               <div className="featured-actions">

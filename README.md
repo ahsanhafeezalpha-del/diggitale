@@ -17,69 +17,84 @@ Open http://localhost:3000. `npm run build && npm start` for production.
 - `/` — clean, dense home overview: shared top navbar, hero, trust strip, results/KPIs and charts,
   approach, delivery standards, process, testimonials and contact CTA. Full services and projects
   are reached from the navbar.
-- `/services` — full six-service catalog with deliverables, approach and process.
-- `/projects` — complete category-first portfolio with all 14 projects and interactive filters.
+- `/services` — eight-service catalog with deliverables. Each card links to its own service page.
+- `/services/[slug]` — one indexable page per service (8 total: web development, mobile apps,
+  UI/UX design, SEO, social media, Meta & Google Ads, voice agents, AI automation) with scope,
+  capabilities, quick facts, related case studies, matching testimonials, FAQs, related services,
+  `Service` + `FAQPage` JSON-LD and three-level breadcrumbs.
+- `/projects` — complete category-first portfolio with all 16 projects and interactive filters.
+- `/projects/[slug]` — one indexable case study per project (16 total) with challenge, approach,
+  highlights, project facts, external live link, related services and related work, plus
+  `CreativeWork` JSON-LD and three-level breadcrumbs.
 - `/contact` — compact contact form (opens a pre-filled email to `Info@digggitale.com`).
 
-All four pages share the same sticky `PageNav` (`Home | Services | Projects | Contact us` +
-`Email us`) at the top, with the current page highlighted.
+Every page shares the same sticky `PageNav` (`Home | Services | Projects | Contact us` +
+`Email us`) at the top, with the current section highlighted.
 
 ## Structure
 
 ```
 app/
-  layout.tsx            metadata, viewport, critical resource preloads
-  icon.svg              browser tab favicon (Next auto-detects this file)
-  opengraph-image.tsx   generated 1200x630 social preview card
-  robots.ts             /robots.txt
-  sitemap.ts            /sitemap.xml (all four routes)
-  page.tsx              home composition
-  services/page.tsx     /services route
-  projects/page.tsx     /projects route
-  contact/page.tsx      /contact route
-  globals.css           design tokens, hero CSS, section styles, responsive tiers
+  layout.tsx                metadata, viewport, font preload, site-wide Organization JSON-LD
+  icon.svg                  browser tab favicon (Next auto-detects this file)
+  opengraph-image.tsx       generated 1200x630 social preview card
+  robots.ts                 /robots.txt
+  sitemap.ts                /sitemap.xml (all routes, including every service and case study)
+  page.tsx                  home composition
+  services/page.tsx         /services route
+  services/[slug]/page.tsx  /services/[slug] service detail pages
+  projects/page.tsx         /projects route
+  projects/[slug]/page.tsx  /projects/[slug] case study pages
+  contact/page.tsx          /contact route
+  globals.css               design tokens, hero CSS, section styles, responsive tiers
 components/
-  Hero.tsx              hero comp with agency copy
-  SiteHeader.tsx        brand, burger, nav pill and CTA (client)
-  HeroBackdrop.tsx     server-rendered hero poster image
-  PageNav.tsx           shared sticky top navigation for every page
-  PageHero.tsx          shared intro hero for subpages
-  TrustBar.tsx          project name strip
-  ServicesDetail.tsx    full service catalog on /services
-  Approach.tsx          design → build → grow split
-  Standards.tsx         verifiable delivery standards on home
-  Work.tsx              full category-first portfolio on /projects (client)
-  ContactPanel.tsx      compact contact form on /contact (client)
-  Results.tsx           KPI figures and portfolio/growth charts
-  Process.tsx           four-step process band
-  Testimonials.tsx      client testimonial cards
-  FinalCta.tsx          contact panel
-  SiteFooter.tsx        services, work and contact details
-  Icons.tsx             inline SVG set
-  Reveal.tsx            CSS-native scroll reveals
-  StructuredData.tsx    home page JSON-LD graph
-  BreadcrumbData.tsx    subpage breadcrumb JSON-LD
+  Hero.tsx                  hero comp with agency copy
+  SiteHeader.tsx            brand, burger, nav pill and CTA (client)
+  HeroBackdrop.tsx          server-rendered hero poster image
+  PageNav.tsx               shared sticky top navigation for every page
+  PageHero.tsx              shared intro hero for subpages
+  TrustBar.tsx              project name strip
+  ServicesDetail.tsx        full service catalog on /services
+  Approach.tsx              design → build → grow split
+  Standards.tsx             verifiable delivery standards on home
+  Work.tsx                  full category-first portfolio on /projects (client)
+  ContactPanel.tsx          compact contact form on /contact (client)
+  Results.tsx               KPI figures and portfolio/growth charts
+  Process.tsx               four-step process band
+  Testimonials.tsx          client testimonial cards (filtered by service slug)
+  FinalCta.tsx              contact panel
+  SiteFooter.tsx            services, featured case studies and contact details
+  Icons.tsx                 inline SVG set
+  Reveal.tsx                CSS-native scroll reveals
+  OrganizationData.tsx      site-wide Organization + WebSite JSON-LD
+  StructuredData.tsx        home ProfessionalService + FAQPage JSON-LD graph
+  BreadcrumbData.tsx        two-level subpage breadcrumb JSON-LD
 lib/
-  site.ts               site URL / name / email constants
-  portfolio.ts          all portfolio categories and projects
+  site.ts                   site URL / name / alternate names / email constants
+  portfolio.ts              all portfolio categories and projects (single source of truth)
+  services.ts               all eight services: copy, deliverables, capabilities, facts, FAQs
 ```
 
-## Adding portfolio projects
+## Adding services and portfolio projects
 
-All work lives in one exported `categories` array in `lib/portfolio.ts` (re-exported from
-`components/Work.tsx`). Add a project object to any category's `projects` array (or add a whole
-new category) and the cards, counts, filters, home KPIs and industry chart update automatically.
-Each project needs `name`, `description`, an `image` URL for its preview screenshot, and a `hue`
-used as the thumbnail's loading background; `href` is optional for preview-only work.
+**Services:** add an entry to `services` in `lib/services.ts`. The `/services` catalog, the
+service route, the footer, the sitemap, the home structured data and related-service links all
+update automatically.
 
-Current categories (14 projects): Food & Hospitality (2), Fitness (2), Real Estate (1),
-E-commerce (1), Portfolio (1), Education (1), Streaming (1), AI & Chatbots (1), Mobility (1),
-Healthcare (1), Gaming (1), Voice Agents (1), AI Automation (1).
+**Portfolio:** all work lives in one exported `categories` array in `lib/portfolio.ts`
+(re-exported from `components/Work.tsx`). Add a project object to any category's `projects`
+array (or add a whole new category) and cards, counts, filters, case-study pages, KPIs and
+industry chart update automatically. Each project needs `name`, `description`, `challenge`,
+`approach`, `highlights`, an `image` URL for its preview screenshot, and a `hue` used as the
+thumbnail's loading background; `href` is optional for preview-only work. Slugs are generated
+from the project name unless a `slug` is provided.
 
-Chinese food item 6 was skipped as requested — no image or URL was provided. Voice Agents and
-AI Automation use local placeholder images and `https://example.com` URLs marked with TODO
-comments in `lib/portfolio.ts`; replace those when the real assets are ready. Geometry Wars
-plays its provided video on the card.
+Current categories (16 projects across 14 industries): Food & Hospitality (2), Fitness (2),
+Beauty (1), Real Estate (1), E-commerce (1), Portfolio (1), Education (1), Streaming (1),
+AI & Chatbots (1), Mobility (1), Healthcare (1), Gaming (1), Voice Agents (1), AI Automation (1).
+13 projects have live links; Geometry Wars has a playable video preview; Voice Agents and AI
+Automation are preview-only until their real assets are ready (replace the local placeholder
+images in `lib/portfolio.ts` when available).
 
 ## Contact details
 
@@ -90,31 +105,33 @@ Phone numbers and pricing packages are intentionally omitted. Navigation CTAs le
 
 ## Figures and testimonials
 
-`components/Results.tsx` derives its project, industry and service-mix figures directly from the
-`categories` array in `lib/portfolio.ts`, so they stay accurate when you add projects. The
-growth-curve SVG is an illustrative model (labelled as such on the page) — replace it with
-verified client analytics when available. `components/Testimonials.tsx` currently holds sample
-quotes marked `TODO`; replace the `testimonials` array with approved client feedback before
+`components/Results.tsx` and `components/Standards.tsx` derive project, industry, live-link and
+service-mix figures directly from `lib/portfolio.ts`, so they stay accurate when work is added.
+The growth-curve SVG is an illustrative model (labelled as such on the page) — replace it with
+verified client analytics when available. Testimonials in `components/Testimonials.tsx` and
+`lib/services.ts` are sample quotes; replace them with approved client feedback before
 publishing.
 
 ## SEO
 
 - `app/layout.tsx`: canonical URL, title template, meta description, keywords, Open Graph,
-  Twitter card, robots directives and `display=swap` for Inter.
-- Each subpage defines its own canonical, title, description and Open Graph metadata, plus
-  `BreadcrumbList` JSON-LD.
+  Twitter card, robots directives, font preload and the site-wide `Organization` + `WebSite`
+  JSON-LD. `Organization.name` is `diggitale` with `alternateName` `["digggitale",
+  "digggitale.com"]` so branded searches for both spellings consolidate to one entity.
+- Each static page defines its own canonical, title, description and Open Graph metadata, plus
+  `BreadcrumbList` JSON-LD. Service pages add `Service` + `FAQPage`; case studies add
+  `CreativeWork`. All reference `${SITE_URL}/#organization`.
 - `lib/site.ts`: `NEXT_PUBLIC_SITE_URL` drives canonical URLs, structured data, `robots.txt` and
-  `sitemap.xml`. **Set this to your real domain before deploying** (default is a placeholder).
-- `components/StructuredData.tsx`: home page JSON-LD `@graph` with Organization, WebSite,
-  ProfessionalService (service catalog) and FAQPage. Derived from real portfolio and services —
-  no invented reviews or pricing.
+  `sitemap.xml` (defaults to `https://www.digggitale.com`).
+- `app/sitemap.ts` lists home, `/services`, all 8 service pages, `/projects`, all 16 case-study
+  pages and `/contact`.
+- `app/robots.ts` allows all crawlers and points to `/sitemap.xml`.
 - `app/opengraph-image.tsx`: generated 1200×630 branded social preview card.
-- `app/robots.ts` and `app/sitemap.ts`: auto-generated `/robots.txt` and `/sitemap.xml`.
 - Project screenshots have descriptive `alt` text; the hero uses a compact preloaded WebP
-  poster instead of a background video.
+  poster.
 
-Sample testimonials in `components/Testimonials.tsx` are intentionally excluded from review
-structured data until real, approved client quotes are added.
+After deploying, submit `https://www.digggitale.com/sitemap.xml` in Google Search Console and
+Baidu Webmaster Tools.
 
 ## Performance, SSR & caching
 
@@ -122,20 +139,21 @@ structured data until real, approved client quotes are added.
   the production page, removes Next.js bootstrap/flight scripts, and writes `public/home.html`;
   production rewrites `/` to that file. Its links use normal full-page navigation, and no Next.js
   JavaScript chunks are downloaded for the homepage. JSON-LD is retained.
-- Other routes remain static Next.js pages. `SiteHeader`, `Work` and `ContactPanel` are the
-  interactive client components; `HeroBackdrop` and `Reveal` are server-rendered.
+- Other routes remain static Next.js pages (`dynamic = "force-static"`). `SiteHeader`, `Work` and
+  `ContactPanel` are the interactive client components; `HeroBackdrop`, `Reveal`, service pages
+  and case studies are server-rendered.
 - `app/globals.css` is emitted as a Next.js stylesheet asset. The self-hosted font and hero poster
   are preloaded, with the poster prioritized for first paint.
 - `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
   assets, and `public, max-age=60, s-maxage=3600, stale-while-revalidate=86400` for HTML pages
-  (instant repeat visits + CDN caching with background refresh). Also enables gzip/brotli
-  compression and removes `X-Powered-By`.
+  including `/services/[slug]` and `/projects/[slug]`. Also enables gzip/brotli compression,
+  removes `X-Powered-By` and adds `X-Content-Type-Options` / `Referrer-Policy`.
 - Cloudinary URLs in `lib/portfolio.ts` go through `cld()`, which adds `f_auto,q_auto` so the CDN
   negotiates WebP/AVIF and optimal quality without a Next image server. All below-fold images use
   `loading="lazy"` and `decoding="async"`.
 - LCP optimisations: self-hosted variable Inter (`public/fonts/inter-latin.woff2`, 48 kB) with
   `@font-face` in `app/globals.css`; `public/hero-poster.webp` (18 kB vs the original 968 kB PNG)
-  is preloaded at high priority. The hero stays on this poster at every viewport, avoiding the
+  is loaded at high priority. The hero stays on this poster at every viewport, avoiding the
   4.7 MB video download and its ongoing visual updates.
 - No unused `preconnect` hints: the hero poster and font are same-origin preloads, and external
   project media is below the fold.

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import Reveal from "./Reveal";
 import { GridIcon, ArrowIcon } from "./Icons";
-import { categories, totalProjects } from "@/lib/portfolio";
+import { categories, totalProjects, projectSlug } from "@/lib/portfolio";
 
 export { categories, totalProjects } from "@/lib/portfolio";
 
@@ -76,7 +76,7 @@ export default function Work({ showHeader = true }: { showHeader?: boolean }) {
 
           <div className="work-grid">
             {visible.map((project) => {
-              const external = project.href?.startsWith("http");
+              const slug = projectSlug(project);
               const thumb = (
                 <div className="work-thumb" style={{ "--hue": project.hue } as CSSProperties}>
                   {project.video ? (
@@ -107,31 +107,22 @@ export default function Work({ showHeader = true }: { showHeader?: boolean }) {
                 <div className="work-meta">
                   <h4>{project.name}</h4>
                   <p>{project.description}</p>
-                  {(project.href || project.video) && (
-                    <span className="work-link">
-                      {project.linkLabel ?? "View site"} <ArrowIcon />
-                    </span>
-                  )}
+                  <span className="work-link">
+                    Read case study <ArrowIcon />
+                  </span>
                 </div>
               );
 
-              return project.href ? (
+              return (
                 <a
-                  key={project.name}
+                  key={slug}
                   className="work-card"
-                  href={project.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  aria-label={`View ${project.name}${external ? " (opens in a new tab)" : ""}`}
+                  href={`/projects/${slug}`}
+                  aria-label={`Read the ${project.name} case study`}
                 >
                   {thumb}
                   {meta}
                 </a>
-              ) : (
-                <div key={project.name} className="work-card">
-                  {thumb}
-                  {meta}
-                </div>
               );
             })}
           </div>
