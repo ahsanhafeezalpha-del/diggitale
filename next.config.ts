@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const HTML_CACHE =
   "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400";
 const IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
+// Start the LCP poster and font as soon as response headers arrive (saves a round
+// trip on high-latency networks before the HTML head is parsed).
+const CRITICAL_PRELOADS =
+  "</hero-poster.webp>; rel=preload; as=image; fetchpriority=high, " +
+  "</fonts/inter-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -46,7 +51,10 @@ const nextConfig: NextConfig = {
         "/contact",
       ].map((source) => ({
         source,
-        headers: [{ key: "Cache-Control", value: HTML_CACHE }],
+        headers: [
+          { key: "Cache-Control", value: HTML_CACHE },
+          { key: "Link", value: CRITICAL_PRELOADS },
+        ],
       })),
     ];
   },

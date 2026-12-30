@@ -136,14 +136,20 @@ Baidu Webmaster Tools.
 ## Performance, SSR & caching
 
 - The homepage is generated as standalone HTML during `npm run build`. The build script renders
-  the production page, removes Next.js bootstrap/flight scripts, and writes `public/home.html`;
-  production rewrites `/` to that file. Its links use normal full-page navigation, and no Next.js
-  JavaScript chunks are downloaded for the homepage. JSON-LD is retained.
+  the production page, removes Next.js bootstrap/flight scripts, inlines `app/globals.css` into a
+  `<style>` tag, and writes `public/home.html`; production rewrites `/` to that file. Its links use
+  normal full-page navigation, and no Next.js JavaScript chunks or render-blocking stylesheet
+  requests are needed for the homepage. JSON-LD is retained.
 - Other routes remain static Next.js pages (`dynamic = "force-static"`). `SiteHeader`, `Work` and
   `ContactPanel` are the interactive client components; `HeroBackdrop`, `Reveal`, service pages
   and case studies are server-rendered.
-- `app/globals.css` is emitted as a Next.js stylesheet asset. The self-hosted font and hero poster
-  are preloaded, with the poster prioritized for first paint.
+- `app/globals.css` is emitted as a Next.js stylesheet asset for subpages and inlined into `/` for
+  a single-round-trip first paint. The hero backdrop avoids full-viewport CSS filters and above-the-fold
+  glass keeps both `-webkit-backdrop-filter` and `backdrop-filter` with lighter blur radii (20/16 px)
+  so software rasterisation does not delay FCP; body text uses default `text-rendering`.
+- The self-hosted font and hero poster are preloaded in HTML and via a `Link` response header, with
+  the poster prioritized for first paint; on high-latency connections this starts the download before
+  the HTML head arrives.
 - `next.config.ts` sets `Cache-Control`: immutable 1-year caching for `/_next/static` and public
   assets, and `public, max-age=60, s-maxage=3600, stale-while-revalidate=86400` for HTML pages
   including `/services/[slug]` and `/projects/[slug]`. Also enables gzip/brotli compression,
