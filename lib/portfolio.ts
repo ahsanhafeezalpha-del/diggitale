@@ -103,6 +103,22 @@ export const categories: Category[] = [
     ],
   },
   {
+    id: "beauty",
+    label: "Beauty",
+    blurb: "Salon and beauty sites with service menus and appointment booking.",
+    hue: 330,
+    icon: SparkIcon,
+    projects: [
+      {
+        name: "Pink Palette",
+        description: "Beauty boutique site with a service menu and appointment booking.",
+        href: "https://pink-palette-appointment-boutique.lovable.app/book",
+        image: "/pink-palette.png",
+        hue: 330,
+      },
+    ],
+  },
+  {
     id: "real-estate",
     label: "Real Estate",
     blurb: "Property platforms built to make listings easy to explore.",

@@ -63,7 +63,7 @@ export default function Hero({ showHeader = true }: { showHeader?: boolean }) {
               </div>
               <span className="slash" aria-hidden="true" />
               <div className="stat">
-                <span className="num">13</span>
+                <span className="num">14</span>
                 <span className="lbl">
                   Industries in<br />our portfolio
                 </span>

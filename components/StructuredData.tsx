@@ -105,7 +105,7 @@ const schema = {
           name: "What kind of projects has diggitale built?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Our portfolio spans 14 projects across 13 industries, including restaurant sites, fitness platforms, real estate listings, e-commerce stores, an LMS (EduMarket), a video streaming platform (tunein), an AI chatbot (QuickGPT), a ride-booking platform, a healthcare app (HealthHarbour) and a desktop game.",
+            text: "Our portfolio spans 15 projects across 14 industries, including restaurant sites, fitness platforms, real estate listings, e-commerce stores, an LMS (EduMarket), a video streaming platform (tunein), an AI chatbot (QuickGPT), a ride-booking platform, a healthcare app (HealthHarbour) and a desktop game.",
           },
         },
         {

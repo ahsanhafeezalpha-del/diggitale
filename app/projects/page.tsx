@@ -13,12 +13,12 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Browse 14 diggitale projects across 13 industries: restaurants, fitness, real estate, e-commerce, education, streaming, AI, mobility, healthcare and gaming.",
+    "Browse 15 diggitale projects across 14 industries: restaurants, fitness, beauty, real estate, e-commerce, education, streaming, AI, mobility, healthcare and gaming.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | diggitale",
     description:
-      "14 live projects across 13 industries. Pick a category and see what we've designed, built and shipped.",
+      "15 projects across 14 industries. Pick a category and see what we've designed, built and shipped.",
     url: "/projects",
   },
 };
