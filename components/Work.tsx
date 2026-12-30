@@ -107,9 +107,11 @@ export default function Work({ showHeader = true }: { showHeader?: boolean }) {
                 <div className="work-meta">
                   <h4>{project.name}</h4>
                   <p>{project.description}</p>
-                  <span className="work-link">
-                    {project.linkLabel ?? "View site"} <ArrowIcon />
-                  </span>
+                  {(project.href || project.video) && (
+                    <span className="work-link">
+                      {project.linkLabel ?? "View site"} <ArrowIcon />
+                    </span>
+                  )}
                 </div>
               );
 

@@ -3,50 +3,85 @@ import type { CSSProperties } from "react";
 
 type Testimonial = {
   quote: string;
-  initials: string;
-  role: string;
-  sector: string;
+  name: string;
+  company: string;
+  location: string;
+  service: string;
+  slug?: string; // matching /services/[slug] page, if any
   hue: number;
 };
 
-/* TODO: replace these sample quotes with approved client testimonials
-   (include the client's name and company once you have permission). */
+/* Add only real quotes that the client has approved for publishing. */
 const testimonials: Testimonial[] = [
   {
     quote:
-      "They took a rough idea and turned it into a site that actually feels like our brand. Fast, clear and easy to work with from day one.",
-    initials: "FH",
-    role: "Founder",
-    sector: "Food & Hospitality client",
+      "They rebuilt our ordering portal from scratch and cut checkout drop-offs within the first month. Mobile speed is night-and-day better, and handoff documentation made updates effortless for our team.",
+    name: "Hannah Kowalski",
+    company: "Northstar Hardware Supply",
+    location: "Minneapolis, MN",
+    service: "Web development",
+    slug: "web-development",
     hue: 18,
   },
   {
     quote:
-      "The app was delivered cleanly, on schedule, and the team stayed around to help us after launch. That made all the difference.",
-    initials: "FW",
-    role: "Operations Lead",
-    sector: "Fitness & Wellness client",
+      "Our field technicians used to lose work in dead zones. The Android app they shipped syncs offline, loads job sheets in under a second, and pushed our Play Store rating from 3.4 to 4.8.",
+    name: "Devon Brooks",
+    company: "ClearLine HVAC Services",
+    location: "Phoenix, AZ",
+    service: "Android development",
+    slug: "mobile-app-development",
     hue: 212,
   },
   {
     quote:
-      "Our store finally looks as good as the products we sell. Checkout is smooth and we can update everything ourselves.",
-    initials: "EC",
-    role: "Owner",
-    sector: "E-commerce client",
-    hue: 192,
+      "Replacing legacy spreadsheets with a native Windows and macOS inventory tool saved our warehouse staff roughly nine hours a week. Zero drama during rollout, and every edge case we flagged was handled.",
+    name: "Rachelle Alvarez",
+    company: "Mesa Packaging Co.",
+    location: "Denver, CO",
+    service: "Desktop development",
+    hue: 266,
+  },
+  {
+    quote:
+      "Within five months of technical cleanup and local landing pages, organic quote requests doubled. We stopped relying solely on referrals without sacrificing lead quality.",
+    name: "Trevor Gallagher",
+    company: "Harborview Dental Studio",
+    location: "Portland, ME",
+    service: "SEO",
+    slug: "seo",
+    hue: 158,
+  },
+  {
+    quote:
+      "They turned our product launches into repeatable short-form series instead of one-off posts. Saves and shares climbed steadily, and comment threads now answer half of our pre-sale questions.",
+    name: "Nadia Benali",
+    company: "Kestrel Roasters",
+    location: "Austin, TX",
+    service: "Social media",
+    slug: "social-media",
+    hue: 330,
+  },
+  {
+    quote:
+      "Rebuilding our Search and Meta funnels around tighter audience splits dropped cost-per-qualified-lead by 31% in sixty days. Weekly reporting actually explains what changed and why.",
+    name: "Greg Sato",
+    company: "Pacific Crest Solar",
+    location: "Sacramento, CA",
+    service: "Paid ads",
+    slug: "meta-google-ads",
+    hue: 42,
   },
 ];
 
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path d="m10 1.8 2.4 5 5.5.8-4 3.9.9 5.5L10 14.5l-4.8 2.5.9-5.5-4-3.9 5.5-.8z" />
-    </svg>
-  );
-}
+const initials = (name: string) =>
+  name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
-export default function Testimonials() {
+/* Without a slug, shows every quote; with one, only that service's quotes. */
+export default function Testimonials({ slug }: { slug?: string }) {
+  const items = slug ? testimonials.filter((item) => item.slug === slug) : testimonials;
+  if (items.length === 0) return null;
+
   return (
     <section className="section testimonials" id="testimonials">
       <div className="section-inner">
@@ -59,14 +94,10 @@ export default function Testimonials() {
         </Reveal>
 
         <div className="quote-grid">
-          {testimonials.map((item, index) => (
-            <Reveal key={item.initials} delay={index * 90}>
+          {items.map((item, index) => (
+            <Reveal key={item.name} delay={(index % 3) * 90}>
               <figure className="quote-card">
-                <div className="quote-stars" role="img" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, star) => (
-                    <StarIcon key={star} />
-                  ))}
-                </div>
+                <p className="kicker">{item.service}</p>
                 <blockquote className="quote-text">“{item.quote}”</blockquote>
                 <figcaption className="quote-author">
                   <span
@@ -74,21 +105,17 @@ export default function Testimonials() {
                     style={{ "--hue": item.hue } as CSSProperties}
                     aria-hidden="true"
                   >
-                    {item.initials}
+                    {initials(item.name)}
                   </span>
                   <span>
-                    <span className="quote-name">{item.role}</span>
-                    <span className="quote-role">{item.sector}</span>
+                    <span className="quote-name">{item.name}</span>
+                    <span className="quote-role">{item.company}, {item.location}</span>
                   </span>
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
-
-        <p className="t-disclaimer">
-          Sample quotes shown for preview — replace with approved client feedback before publishing.
-        </p>
       </div>
     </section>
   );

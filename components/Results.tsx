@@ -3,9 +3,7 @@ import { categories, totalProjects } from "@/lib/portfolio";
 import type { CSSProperties } from "react";
 
 const allProjects = categories.flatMap((category) => category.projects);
-const liveLinks = allProjects.filter(
-  (project) => project.href && !project.href.startsWith("https://example.com")
-).length;
+const liveLinks = allProjects.filter((project) => project.href).length;
 const previews = allProjects.filter((project) => project.video).length;
 
 const kpis = [
@@ -47,9 +45,7 @@ export default function Results() {
         <Reveal className="section-head results-head">
           <p className="kicker">By the numbers</p>
           <h2 className="h2">Proof you can actually measure.</h2>
-          <p className="lede">
-            A clear view of what we&apos;ve shipped, where we work, and the growth we design for.
-          </p>
+          <p className="lede">A clear view of what we&apos;ve shipped and where we work.</p>
         </Reveal>
 
         <div className="kpi-grid">
@@ -72,10 +68,10 @@ export default function Results() {
             <div className="chart-card">
               <div className="chart-top">
                 <div>
-                  <h3 className="chart-title">Growth trajectory</h3>
-                  <p className="chart-sub">Reach and conversions, indexed over six months</p>
+                  <h3 className="chart-title">How growth can build</h3>
+                  <p className="chart-sub">Example six-month SEO and ads campaign, indexed</p>
                 </div>
-                <span className="chart-pill">6-month view</span>
+                <span className="chart-pill">Example</span>
               </div>
 
               <div className="chart-legend" aria-hidden="true">
@@ -87,104 +83,39 @@ export default function Results() {
                 className="chart-svg"
                 viewBox="0 0 640 262"
                 role="img"
-                aria-label="Illustrative six-month growth chart showing indexed organic reach rising from 12 to 90 and conversions from 6 to 52"
+                aria-label="Example chart: indexed organic reach rising from 12 to 88 and conversions from 6 to 52 over six months"
               >
-                <defs>
-                  <linearGradient id="growth-fill" x1="0" y1="50" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#4A78B0" stopOpacity=".28" />
-                    <stop offset="1" stopColor="#4A78B0" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-
-                {[
-                  { y: 40, label: "100" },
-                  { y: 85, label: "75" },
-                  { y: 130, label: "50" },
-                  { y: 175, label: "25" },
-                  { y: 220, label: "0" },
-                ].map((tick) => (
-                  <g key={tick.y}>
-                    <line
-                      x1="44"
-                      y1={tick.y}
-                      x2="610"
-                      y2={tick.y}
-                      stroke="#7891B4"
-                      strokeOpacity=".2"
-                      strokeWidth="1"
-                      strokeDasharray={tick.y === 220 ? undefined : "3 5"}
-                    />
-                    <text
-                      x="30"
-                      y={tick.y + 4}
-                      textAnchor="end"
-                      fill="#64718B"
-                      fontSize="11"
-                      fontFamily="Inter, Arial, sans-serif"
-                    >
-                      {tick.label}
-                    </text>
+                {[0, 25, 50, 75, 100].map((value) => (
+                  <g key={value}>
+                    <line x1="44" x2="610" y1={220 - value * 1.8} y2={220 - value * 1.8} stroke="#7891B4" strokeOpacity=".2" />
+                    <text x="30" y={224 - value * 1.8} textAnchor="end" fill="#64718B" fontSize="11">{value}</text>
                   </g>
                 ))}
-
-                {["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((month, index) => (
-                  <text
-                    key={month}
-                    x={44 + index * 112}
-                    y="248"
-                    textAnchor="middle"
-                    fill="#64718B"
-                    fontSize="11"
-                    fontFamily="Inter, Arial, sans-serif"
-                  >
-                    {month}
-                  </text>
+                {["Month 1", "2", "3", "4", "5", "6"].map((month, index) => (
+                  <text key={month} x={60 + index * 108} y="248" textAnchor="middle" fill="#64718B" fontSize="11">{month}</text>
                 ))}
-
-                <path
-                  d="M44 196 C90 190 112 182 156 178 S224 162 268 152 S336 134 380 122 S448 100 492 90 S560 72 604 62 L604 220 L44 220 Z"
-                  fill="url(#growth-fill)"
-                />
-                <path
-                  d="M44 196 C90 190 112 182 156 178 S224 162 268 152 S336 134 380 122 S448 100 492 90 S560 72 604 62"
-                  fill="none"
-                  stroke="#4A78B0"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M44 208 C90 205 112 201 156 198 S224 188 268 180 S336 170 380 162 S448 146 492 134 S560 118 604 104"
-                  fill="none"
-                  stroke="#0F1B31"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeDasharray="6 6"
-                />
-
                 {[
-                  { x: 44, y: 196, fill: "#4A78B0" },
-                  { x: 156, y: 178, fill: "#4A78B0" },
-                  { x: 268, y: 152, fill: "#4A78B0" },
-                  { x: 380, y: 122, fill: "#4A78B0" },
-                  { x: 492, y: 90, fill: "#4A78B0" },
-                  { x: 604, y: 62, fill: "#4A78B0" },
-                  { x: 604, y: 104, fill: "#0F1B31" },
-                ].map((dot, index) => (
-                  <circle
-                    key={index}
-                    cx={dot.x}
-                    cy={dot.y}
-                    r={index === 5 || index === 6 ? 5 : 3.4}
-                    fill={dot.fill}
-                    stroke="#fff"
-                    strokeWidth="2"
-                  />
+                  { color: "#4A78B0", values: [12, 22, 37, 54, 72, 88] },
+                  { color: "#0F1B31", values: [6, 12, 21, 30, 41, 52] },
+                ].map((series) => (
+                  <g key={series.color}>
+                    <polyline
+                      points={series.values.map((v, i) => `${60 + i * 108},${220 - v * 1.8}`).join(" ")}
+                      fill="none"
+                      stroke={series.color}
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    {series.values.map((v, i) => (
+                      <circle key={i} cx={60 + i * 108} cy={220 - v * 1.8} r="3.6" fill={series.color} stroke="#fff" strokeWidth="2" />
+                    ))}
+                  </g>
                 ))}
               </svg>
 
               <p className="chart-foot">
-                Illustrative growth model showing the shape of a typical SEO + paid campaign —
-                replace with verified client analytics before publishing.
+                Illustrative example, not client data. Results vary by market, budget and starting point.
               </p>
             </div>
           </Reveal>

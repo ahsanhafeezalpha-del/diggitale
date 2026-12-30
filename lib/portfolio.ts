@@ -275,7 +275,7 @@ export const categories: Category[] = [
     ],
   },
   {
-    // TODO: swap the dummy image/href below for the real voice agent project.
+    // TODO: add href + linkLabel and a real image once the voice agent demo is live.
     id: "voice-agents",
     label: "Voice Agents",
     blurb: "AI voice agents that answer calls and handle conversations.",
@@ -285,15 +285,13 @@ export const categories: Category[] = [
       {
         name: "Voice Agent",
         description: "AI voice agent for inbound calls, questions and scheduling.",
-        href: "https://example.com",
-        linkLabel: "View demo",
         image: "/voice-agent-placeholder.svg",
         hue: 204,
       },
     ],
   },
   {
-    // TODO: swap the dummy image/href below for the real automation project.
+    // TODO: add href + linkLabel and a real image once the automation demo is live.
     id: "ai-automation",
     label: "AI Automation",
     blurb: "AI-powered workflows that take the repetitive work off your plate.",
@@ -303,8 +301,6 @@ export const categories: Category[] = [
       {
         name: "AI Automation",
         description: "Smart workflows that connect tools and remove manual tasks.",
-        href: "https://example.com",
-        linkLabel: "View demo",
         image: "/ai-automation-placeholder.svg",
         hue: 268,
       },
