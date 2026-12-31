@@ -13,18 +13,6 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
-  async rewrites() {
-    if (process.env.NODE_ENV !== "production") return [];
-    return {
-      beforeFiles: [
-        {
-          source: "/",
-          destination: "/home.html",
-          missing: [{ type: "header", key: "x-static-home-generator" }],
-        },
-      ],
-    };
-  },
   async headers() {
     return [
       {
@@ -57,6 +45,53 @@ const nextConfig: NextConfig = {
         ],
       })),
     ];
+  },
+  async rewrites() {
+    if (process.env.NODE_ENV !== "production") return [];
+    const bypass = { type: "header" as const, key: "x-static-home-generator" };
+    const serviceSlugs = [
+      "web-development",
+      "mobile-app-development",
+      "ui-ux-design",
+      "seo",
+      "social-media",
+      "meta-google-ads",
+      "voice-agents",
+      "ai-automation",
+    ];
+    const projectSlugs = [
+      "ai-automation",
+      "chin-food",
+      "edumarket",
+      "fitness-center",
+      "fluffy-couch-club",
+      "luxury-limo",
+      "mindora-fitness",
+      "modern-e-commerce",
+      "nayapay-clone",
+      "new-era-technology",
+      "organic-store",
+      "pink-palette",
+      "pizza-hub",
+      "saas-website",
+      "scents-n-stories",
+      "smart-home-service",
+    ];
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/home.html", missing: [bypass] },
+        ...serviceSlugs.map((slug) => ({
+          source: `/services/${slug}`,
+          destination: `/services/${slug}.html`,
+          missing: [bypass],
+        })),
+        ...projectSlugs.map((slug) => ({
+          source: `/projects/${slug}`,
+          destination: `/projects/${slug}.html`,
+          missing: [bypass],
+        })),
+      ],
+    };
   },
 };
 

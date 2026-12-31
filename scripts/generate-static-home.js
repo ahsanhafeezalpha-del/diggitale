@@ -34,6 +34,24 @@ async function waitForHomepage(url, child, options) {
   throw new Error("Timed out waiting for the production homepage");
 }
 
+function stripNextScripts(html) {
+  return html
+    .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attributes) => {
+      return /\btype=["']application\/ld\+json["']/i.test(attributes) ? tag : "";
+    })
+    .replace(/<link\b(?=[^>]*\brel=["']modulepreload["'])[^>]*>/gi, "")
+    .replace(/<link\b(?=[^>]*\bas=["']script["'])[^>]*>/gi, "");
+}
+
+async function writeStaticPage(filePath, html) {
+  html = stripNextScripts(html);
+  if (/_next\/static\/chunks\//.test(html)) {
+    throw new Error(`Generated ${filePath} still references JavaScript chunks`);
+  }
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, html);
+}
+
 async function generateStaticHomepage() {
   const port = await findAvailablePort();
   const nextCli = require.resolve("next/dist/bin/next");
@@ -50,12 +68,7 @@ async function generateStaticHomepage() {
       { headers: { "x-static-home-generator": "1" } }
     );
 
-    html = html
-      .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attributes) => {
-        return /\btype=["']application\/ld\+json["']/i.test(attributes) ? tag : "";
-      })
-      .replace(/<link\b(?=[^>]*\brel=["']modulepreload["'])[^>]*>/gi, "")
-      .replace(/<link\b(?=[^>]*\bas=["']script["'])[^>]*>/gi, "");
+    html = stripNextScripts(html);
 
     // Inline the single stylesheet so the landing page paints in one round trip
     // (no render-blocking external CSS request on the highest-traffic route).
@@ -76,6 +89,45 @@ async function generateStaticHomepage() {
 
     await fs.writeFile(path.join(process.cwd(), "public", "home.html"), html);
     console.log("Generated static homepage without Next.js hydration scripts.");
+
+    // Services and case-study pages are fully server-rendered with no client
+    // components. Strip Next.js hydration scripts in production to remove
+    // ~125 KiB of JS (and 150+ ms TBT) from content-heavy routes.
+    const bypass = { headers: { "x-static-home-generator": "1" } };
+    const serviceSlugs = [
+      "web-development",
+      "mobile-app-development",
+      "ui-ux-design",
+      "seo",
+      "social-media",
+      "meta-google-ads",
+      "voice-agents",
+      "ai-automation",
+    ];
+    for (const slug of serviceSlugs) {
+      const page = await waitForHomepage(`http://127.0.0.1:${port}/services/${slug}`, server, bypass);
+      const out = path.join(process.cwd(), "public", "services", `${slug}.html`);
+      await writeStaticPage(out, page);
+    }
+    console.log(`Generated ${serviceSlugs.length} static service pages without Next.js hydration scripts.`);
+
+    const projectDir = path.join(process.cwd(), ".next", "server", "app", "projects");
+    let projectSlugs = [];
+    try {
+      const entries = await fs.readdir(projectDir);
+      projectSlugs = entries
+        .filter((name) => name.endsWith(".html"))
+        .map((name) => name.slice(0, -".html".length))
+        .sort();
+    } catch {
+      projectSlugs = [];
+    }
+    for (const slug of projectSlugs) {
+      const page = await waitForHomepage(`http://127.0.0.1:${port}/projects/${slug}`, server, bypass);
+      const out = path.join(process.cwd(), "public", "projects", `${slug}.html`);
+      await writeStaticPage(out, page);
+    }
+    console.log(`Generated ${projectSlugs.length} static case-study pages without Next.js hydration scripts.`);
   } finally {
     server.kill();
   }
